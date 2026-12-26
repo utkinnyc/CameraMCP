@@ -1,0 +1,43 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Xcode (ios/)
+xcuserdata/
+*.xcuserstate
+ios/build/
+ios/DerivedData/
+ios/build-device/
+ios/build-watch/
+ios/build-watch-rel/
+
+# Static web demo
+/dist/
+ios/build-watchsim/
+.DS_Store
+.claude/worktrees/
+
+# Local credentials, signing files and service configuration
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.local.xcconfig
+.claude/settings.local.json
+
+# Local test output and build products
+*.ipa
+*.xcarchive/
+*.dSYM/
+*.xcresult/
+node_modules/
+/signal/flowlab
+/signal/cameramcp
+*.log

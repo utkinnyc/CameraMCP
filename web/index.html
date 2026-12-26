@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-gimbal="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="referrer" content="no-referrer">
+<title>CameraMCP · Camera</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="mast">
+ <div class="mast-inner">
+  <a class="brand" href="#camera"><img src="mark.svg" alt="" width="32" height="32">CameraMCP</a>
+  <nav aria-label="Workspace">
+   <a href="#camera" aria-current="page"><i data-icon="camera"></i>Camera</a>
+   <a href="#devices"><i data-icon="devices"></i><span class="gimbal-only">Devices</span><span class="gimbal-off">Connect</span></a>
+   <a href="#lab" class="gimbal-only"><i data-icon="lab"></i>Lab</a>
+  </nav>
+  <div class="tools">
+   <button class="plain" id="mcp" aria-label="MCP setup" title="MCP setup"><i data-icon="mcp"></i>MCP<span> setup</span></button>
+   <button class="plain gimbal-only" id="quickStop" hidden aria-label="Stop the gimbal" title="Stop the gimbal (Esc)"><i data-icon="stop"></i>Stop gimbal</button>
+   <button class="btn primary" id="connectPhone"><i data-icon="plus"></i><span>Connect iPhone</span></button>
+  </div>
+ </div>
+</header>
+<main class="studio" id="camera">
+  <section class="view-card" aria-label="Camera view">
+   <div class="camera-head">
+    <button id="source" class="pill" aria-haspopup="dialog"><b></b><span>Demo mode</span><i data-icon="down"></i></button>
+    <button id="formatButton" class="pill" data-dial="format" title="Capture format"><span></span><i data-icon="down"></i></button>
+    <output id="record" class="pill" hidden></output>
+    <div class="utilities">
+     <button id="torch" title="Torch" aria-label="Torch"><i data-icon="torch"></i></button>
+     <button id="monitor" data-dial="monitor" aria-label="Monitor tools" title="Monitor tools"><i data-icon="monitor"></i></button>
+     <button id="settings" data-dial="settings" aria-label="Settings" title="Settings"><i data-icon="settings"></i></button>
+    </div>
+   </div>
+   <div class="readouts" role="group" aria-label="Camera adjustments">
+    <button data-dial="exposure" title="Exposure">AE<strong></strong></button>
+    <button data-dial="iso" title="ISO">ISO<strong></strong></button>
+    <button data-dial="shutter" title="Shutter speed">Shutter<strong></strong></button>
+    <button data-dial="white" title="White balance">WB<strong></strong></button>
+    <button data-dial="bias" title="Exposure compensation">EV<strong></strong></button>
+    <button data-dial="focus" title="Focus">Focus<strong></strong></button>
+   </div>
+   <div id="view">
+    <div id="scene">
+     <img id="sample" alt="Demo landscape of a cabin on a mountain lake" draggable="false">
+     <img id="stream" alt="Live iPhone preview" draggable="false" hidden>
+     <div id="thirds" hidden></div>
+     <div id="point" hidden></div>
+    </div>
+    <div id="placeholder" hidden><i data-icon="camera"></i><strong></strong><span></span><button class="btn" id="retry">Retry live view</button>
+     <div id="remoteInfo" hidden><button class="btn" id="remoteSetup">Connect iPhone</button></div>
+    </div>
+    <canvas id="hist" width="320" height="120" aria-label="Luminance histogram" hidden></canvas>
+    <button class="pill" id="lock" title="Lock focus and exposure" aria-label="Lock focus and exposure" aria-pressed="false"><i data-icon="unlock"></i><span>AE/AF LOCK</span></button>
+    <output id="counter"></output>
+    <section class="controls" id="drawer" aria-labelledby="dialTitle" hidden>
+     <div class="drawer-head">
+      <h2 id="dialTitle"></h2>
+      <button id="closeDial" aria-label="Close controls"><i data-icon="close"></i></button>
+     </div>
+     <div data-panel="exposure" hidden>
+      <div class="choices">
+       <button data-exposure="auto">Auto</button>
+       <button data-exposure="iso_priority" title="ISO priority">ISO</button>
+       <button data-exposure="shutter_priority" title="Shutter priority">Shutter</button>
+       <button data-exposure="manual">Manual</button>
+      </div>
+      <p id="exposureNote"></p>
+     </div>
+     <div data-panel="iso" hidden>
+      <label class="setting">ISO<select id="iso"></select></label>
+     </div>
+     <div data-panel="shutter" hidden>
+      <label class="setting">Speed<select id="duration"></select></label>
+      <label class="slider" id="angleRow">Shutter angle<output for="angle"></output><input type="range" id="angle" aria-label="Shutter angle" min="1" max="360"></label>
+     </div>
+     <div data-panel="white" hidden>
+      <button class="auto" data-auto="white_balance" role="switch" aria-checked="true">Auto WB</button>
+      <label class="slider">Temperature<output for="kelvin"></output><input type="range" id="kelvin" aria-label="Temperature" min="2500" max="10000" step="50"></label>
+      <label class="slider">Tint<output for="tint"></output><input type="range" id="tint" aria-label="Tint" min="-100" max="100"></label>
+     </div>
+     <div data-panel="bias" hidden>
+      <button class="auto" id="resetEV">Reset</button>
+      <label class="slider">EV<output for="ev"></output><input type="range" id="ev" aria-label="Exposure compensation" min="-2" max="2" step=".1" value="0"></label>
+      <div id="evScale" aria-hidden="true"></div>
+      <button class="btn" id="enableEV">Switch to auto exposure to use EV</button>
+     </div>
+     <div data-panel="focus" hidden>
+      <button class="auto" data-auto="focus" role="switch" aria-checked="true">Auto focus</button>
+      <label class="slider">Distance<output for="focus"></output><input type="range" aria-label="Focus distance" id="focus" min="0" max="1" step=".01"></label>
+      <p>Tap to focus. Hold to lock focus and exposure.</p>
+     </div>
+     <div data-panel="format" hidden>
+      <div id="photoFormat">
+       <label class="setting">File type<select id="photoType"></select></label>
+       <label class="setting">Resolution<select id="photoSize"></select></label>
+       <label class="setting">Quality<select id="photoQuality"></select></label>
+      </div>
+      <div id="videoFormat">
+       <label class="setting">Resolution &amp; frame rate<select id="format"></select></label>
+       <label class="setting">Digital stabilization<input type="checkbox" id="stabilize"></label>
+      </div>
+      <p id="formatNote"></p>
+     </div>
+     <div data-panel="monitor" hidden>
+      <button class="auto" id="clearTools">Clear</button>
+      <div class="choices">
+       <button id="gridToggle" aria-pressed="false"><i data-icon="grid"></i>Grid</button>
+       <button id="histToggle" aria-pressed="false"><i data-icon="histogram"></i>Histogram</button>
+      </div>
+     </div>
+     <div data-panel="settings" hidden>
+      <button id="reset" class="btn"><i data-icon="reset"></i>Reset camera adjustments</button>
+      <p>Restores automatic exposure, white balance, focus and 1× zoom.</p>
+     </div>
+     <div data-panel="zoom" hidden>
+      <label class="slider">Zoom<output for="zoom"></output><input id="zoom" aria-label="Zoom" type="range" step=".1"></label>
+     </div>
+    </section>
+   </div>
+   <div class="lens-row">
+    <button data-dial="zoom" title="Adjust zoom" aria-label="Adjust zoom"><i data-icon="zoom"></i></button>
+    <div id="lenses" role="group" aria-label="Lens zoom"></div>
+    <button id="expand" aria-pressed="false" aria-label="Expand view" title="Expand view"><i data-icon="expand"></i></button>
+   </div>
+   <div class="capture-bar">
+    <button id="flip" title="Flip camera" aria-label="Flip camera"><i data-icon="flip"></i></button>
+    <button data-mode="photo" aria-pressed="true">Photo</button>
+    <button id="shutter" aria-label="Take photo" title="Take photo"><span></span></button>
+    <button data-mode="video" aria-pressed="false">Video</button>
+    <label class="timer" title="Shutter timer"><i data-icon="timer"></i><span></span><select aria-label="Shutter timer" id="timer"><option value="0">Timer off</option><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select></label>
+   </div>
+  </section>
+  <section class="rig gimbal-only" aria-label="Gimbal">
+    <div class="rig-head">
+      <div class="rig-name"><i data-icon="gimbal"></i><strong>Gimbal</strong><span id="rigState">Disconnected</span></div>
+      <div class="rig-links"><button id="rigConnect" class="plain"><i data-icon="bluetooth"></i><span>Connect</span></button></div>
+    </div>
+    <div class="rig-body">
+      <div class="pad" id="pad" role="group" aria-label="Gimbal joystick" title="Drag or hold arrow keys to pan and tilt">
+       <i data-icon="down"></i><i data-icon="down"></i><i data-icon="down"></i><i data-icon="down"></i>
+       <div class="knob" id="knob"></div>
+      </div>
+      <label class="speed">Speed <output id="capOut">60</output>
+       <input type="range" id="cap" aria-label="Gimbal speed" min="5" max="127" value="60">
+      </label>
+      <div class="motion">
+       <button class="btn" id="btnRecenter" title="Recenter (Space)"><i data-icon="crosshair"></i>Recenter</button>
+       <button class="btn" id="btnRotate" title="Portrait or landscape (R)"><i data-icon="rotate"></i>Rotate</button>
+       <button class="btn" id="btnStop" title="Stop motion (Esc)"><i data-icon="stop"></i>Stop</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="setup" aria-labelledby="setupTitle">
+ <div class="dialog-head"><h2 id="setupTitle"></h2><button class="plain" id="dismiss" aria-label="Close"><i data-icon="close"></i></button></div>
+ <div id="setupContent"></div>
+</dialog>
+<main id="devices" class="subpage" hidden>
+ <h1><span class="gimbal-only">Devices</span><span class="gimbal-off">Connect</span></h1>
+ <div class="equipment">
+  <section class="card"><h2><i data-icon="phone"></i>iPhone camera</h2><p id="cameraStatus"></p><dl id="cameraDetails"></dl><button class="btn primary" id="phoneSetup">Connect iPhone</button></section>
+  <section class="card"><h2><i data-icon="mcp"></i>Connect an AI app</h2>
+   <p>Connect Claude, ChatGPT or another MCP client to your iPhone camera.</p>
+   <button class="btn" id="aiSetup">MCP setup</button></section>
+  <section class="card gimbal-only"><h2><i data-icon="gimbal"></i>Gimbal</h2>
+   <div class="row"><div class="conn" id="conn"><span class="dot"></span><span id="connText">offline</span></div><span class="battery" id="battery"></span></div>
+   <p id="connMsg" role="status"></p>
+   <div class="row"><button class="btn" id="gimbalSetup" hidden>How to connect</button><button class="btn primary" id="btnConnect">Connect gimbal</button><button class="btn" id="btnDisconnect">Disconnect</button></div>
+  </section>
+ </div>
+<section class="netwrap">
+  <div class="card net" id="netCard">
+    <div class="card-h">
+      <h2>Live connections</h2>
+      <span class="hint" id="netHint">Each dot represents a message.</span>
+      <button class="btn primary sm" id="btnPair">Pair controller</button>
+    </div>
+    <div id="pairBox" class="pair hidden">
+      <div class="pair-qr" id="pairQr"></div>
+      <div class="pair-body">
+        <ol class="steps" id="pairSteps">
+          <li>Put the iPhone on the <b>same Wi-Fi</b> as this Mac.</li>
+          <li>Open the iPhone <b>Camera</b>, point it at the code, tap the link.</li>
+          <li>The iPhone pops up in the map below. <span class="gimbal-only">This pairs a controller for the gimbal.</span> For live view, select Connect iPhone and pair your browser.</li>
+        </ol>
+        <div class="pair-url"><code id="pairUrl" class="mono">…</code><button class="btn sm" id="btnCopyUrl">Copy</button></div>
+        <p class="small" id="pairAlt"></p>
+        <div id="pairLinks"></div>
+        <p class="small gimbal-only" id="pairNote">The iPhone joins over <b>Wi-Fi</b>, not Bluetooth. The gimbal only accepts one Bluetooth
+          connection and this Mac holds it, so keep other gimbal apps closed (or the phone's Bluetooth off).</p>
+        <p class="small warn hidden" id="pairWarn"></p>
+      </div>
+    </div>
+    <div class="netmap" id="netMap"><svg id="netSvg" aria-label="Connection map"></svg></div>
+    <div class="legend">
+      <span><i class="lg lg-cmd"></i>command</span><span><i class="lg lg-btn"></i>button press</span>
+      <span><i class="lg lg-reply"></i>reply / status</span><span><i class="lg lg-hb"></i>heartbeat</span>
+    </div>
+  </div>
+</section>
+
+</main>
+<main id="lab" class="subpage" hidden>
+ <h1>Lab</h1>
+ <div class="grid">
+  <section class="col">
+    <div class="card">
+      <div class="card-h"><h2>Manual motion</h2><span class="mono hint" id="joyOut">x 0 · y 0</span></div>
+      <a href="#camera" class="btn">Open joystick</a>
+      <div class="manual">
+        <h3>Type a value</h3>
+        <form class="mrow" id="formJoy">
+          <label class="param"><span id="lblJx">x · pan (+ right)</span><input type="number" id="jx" value="40" min="-127" max="127" step="1"></label>
+          <label class="param"><span id="lblJy">y · tilt (+ up)</span><input type="number" id="jy" value="0" min="-127" max="127" step="1"></label>
+          <label class="param">for (s)<input type="number" id="jdur" value="1" min="0.1" max="10" step="0.1"></label>
+          <label class="check"><input type="checkbox" id="jraw"> raw bytes</label>
+          <button class="btn sm primary" id="btnJoySend" type="submit">Send</button>
+        </form>
+        <p class="small" id="joyManualHint">Speed −127…127 per axis, held for the duration, then stops. Raw sends the two payload bytes as typed, skipping the axis swap and sign flip.</p>
+        <form class="mrow" id="formAngle">
+          <label class="param">yaw (°)<input type="number" id="ayaw" value="0" min="-180" max="180" step="1"></label>
+          <label class="param">pitch (°)<input type="number" id="apitch" value="0" min="-90" max="90" step="1"></label>
+          <label class="param">roll (°)<input type="number" id="aroll" value="0" min="-90" max="90" step="1"></label>
+          <button class="btn sm" id="btnAngleSend" type="submit">Go to angle</button>
+        </form>
+        <p class="small">Absolute angles via run-control (cmd 96 state 1). Not yet confirmed on the device; signs unknown.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Commands</h2><span class="hint">every send is logged</span></div>
+      <div id="catalog"></div>
+    </div>
+  </section>
+
+  <!-- ============ GIMBAL ============ -->
+  <section class="col">
+    <div class="card">
+      <div class="card-h"><h2>Device commands</h2><span class="hint" id="remoteHint">needs the CameraMCP app open</span></div>
+      <div id="devicePanel"></div>
+      <div class="row remote">
+        <button class="btn primary" data-remote="shutter">● Shutter</button>
+        <button class="btn" data-remote="zoom_out">Zoom −</button>
+        <button class="btn" data-remote="zoom_in">Zoom +</button>
+        <button class="btn" data-remote="next_lens">Next lens</button>
+      </div>
+      <p class="small remote-note">Same as the gimbal's buttons: shutter takes a photo, or starts / stops video in video mode. Sent to the phone through the hub; the gimbal itself has no camera.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Gimbal controls</h2><span class="hint" id="liveHint">lights up when the gimbal reports a press</span></div>
+      <svg id="wheel" viewBox="0 0 470 300" role="img" aria-label="Gimbal controls">
+        <defs>
+          <radialGradient id="g1" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="var(--surface-3)"/><stop offset="1" stop-color="var(--surface-2)"/></radialGradient>
+        </defs>
+        <text x="150" y="18" class="svg-cap" text-anchor="middle">SmartWheel (front of handle)</text>
+        <g class="ctl" data-ctl="touch">
+          <circle cx="150" cy="155" r="118" class="ring-hit"/>
+          <circle cx="150" cy="155" r="104" class="ring"/>
+          <text x="150" y="288" class="svg-lbl" text-anchor="middle">touch panel = the whole ring</text>
+        </g>
+        <circle cx="150" cy="155" r="86" fill="url(#g1)" class="wheel-face"/>
+        <g class="ctl" data-ctl="c"><circle cx="150" cy="58" r="17" class="btnshape"/><text x="150" y="63" class="glyph" text-anchor="middle">C</text></g>
+        <g class="ctl" data-ctl="shutter"><circle cx="53" cy="155" r="17" class="btnshape"/><circle cx="53" cy="155" r="6" class="glyph-fill"/></g>
+        <g class="ctl" data-ctl="switch"><circle cx="247" cy="155" r="17" class="btnshape"/>
+          <path d="M240 151a8 8 0 1 1 1.5 9" class="glyph-stroke"/><path d="M237 147l3 5 5-3" class="glyph-stroke"/></g>
+        <g class="ctl" data-ctl="m"><circle cx="150" cy="252" r="17" class="btnshape"/><text x="150" y="257" class="glyph" text-anchor="middle">M</text></g>
+        <g class="ctl" data-ctl="joystick">
+          <circle cx="150" cy="155" r="44" class="stick-base"/>
+          <circle cx="150" cy="155" r="27" class="btnshape stick"/>
+          <path d="M150 118l-5 7h10zM150 192l-5-7h10zM113 155l7-5v10zM187 155l-7-5v10z" class="glyph-fill dim"/>
+        </g>
+        <text x="96" y="62" class="svg-lbl" text-anchor="end">C</text>
+        <text x="30" y="128" class="svg-lbl" text-anchor="middle">Shutter</text>
+        <text x="272" y="128" class="svg-lbl" text-anchor="middle">Switch</text>
+        <text x="190" y="262" class="svg-lbl">M / Power</text>
+
+        <g class="ctl" data-ctl="zoom">
+          <rect x="318" y="70" width="34" height="150" rx="14" class="btnshape"/>
+          <path d="M324 84h22M324 96h22M324 108h22M324 120h22M324 132h22M324 144h22M324 156h22M324 168h22M324 180h22M324 192h22M324 204h22" class="ribs"/>
+          <text x="335" y="240" class="svg-lbl" text-anchor="middle">Zoom wheel</text>
+          <text x="335" y="254" class="svg-cap" text-anchor="middle">(side)</text>
+        </g>
+        <g class="ctl" data-ctl="trigger">
+          <rect x="392" y="100" width="44" height="74" rx="20" class="btnshape"/>
+          <circle cx="414" cy="137" r="9" class="glyph-fill dim"/>
+          <text x="414" y="194" class="svg-lbl" text-anchor="middle">Trigger</text>
+          <text x="414" y="208" class="svg-cap" text-anchor="middle">(back)</text>
+        </g>
+      </svg>
+      <div class="lastevt mono" id="lastEvt">No presses yet.</div>
+    </div>
+
+    <div class="card" id="mapCard">
+      <div class="card-h"><h2>Map a physical control</h2><span class="hint">tell me exactly what you pressed</span></div>
+      <ol class="steps">
+        <li>Click a control on the diagram above → <b id="mapCtl">none</b></li>
+        <li>Pick what you'll do: <select id="mapGesture"></select>
+          <input id="mapGestureOther" class="hidden" placeholder="describe it"></li>
+        <li><button class="btn primary" id="btnArm" disabled>Arm &amp; listen</button> then do it on the gimbal.</li>
+      </ol>
+      <div id="capture" class="capture hidden">
+        <div class="capture-h"><span class="rec"></span><span id="capTitle">Listening…</span></div>
+        <div id="capFrames" class="capframes"></div>
+        <input id="capNotes" class="notes" placeholder="Notes (optional): e.g. it also rotated the phone">
+        <div class="row"><button class="btn primary" id="btnCapSave">Save mapping</button>
+          <button class="btn" id="btnCapRedo">Re-arm</button><button class="btn ghost" id="btnCapCancel">Cancel</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Status stream</h2><span class="hint">cmd 52 payload · changed bytes flash</span></div>
+      <div id="statusGrid" class="bytes"></div>
+      <p class="small">The gimbal sends this every second on its own. Byte 0 = battery %. Byte 3 flips 04↔0C by itself every few seconds and byte 2 flips 00↔80 now and then — meaning still unknown. These are just reports, not commands. Turn on "status flags" in the Timeline to list each flip.</p>
+    </div>
+
+
+  </section>
+
+  <!-- ============ OBSERVE ============ -->
+  <section class="col">
+    <div class="card obs" id="obsCard">
+      <div class="card-h"><h2>What did it do?</h2><span class="hint" id="obsQueue"></span></div>
+      <div id="obsEmpty" class="empty">Send a command or move the joystick. I'll ask here what the gimbal did.</div>
+      <div id="obsBody" class="hidden">
+        <div class="obs-cmd"><span class="arrow">→</span><b id="obsName"></b> <span class="mono small" id="obsArgs"></span></div>
+        <div class="axes">
+          <div class="axis"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="26" rx="14" ry="5" class="ax"/><path d="M20 6v20" class="ax dim"/><path d="M31 23l3 3-4 1" class="ax"/></svg><div><b>Pan</b> · yaw<br><span>arm swings left/right around the handle — "no"</span></div></div>
+          <div class="axis"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="5" ry="14" class="ax"/><path d="M6 20h28" class="ax dim"/><path d="M17 7l3-3 1 4" class="ax"/></svg><div><b>Tilt</b> · pitch<br><span>phone nods up/down — "yes"</span></div></div>
+          <div class="axis"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" class="ax"/><rect x="15" y="12" width="10" height="16" rx="2" class="ax dim"/><path d="M30 10l3 1-1 3" class="ax"/></svg><div><b>Roll</b><br><span>phone turns around the lens; portrait↔landscape is a 90° roll</span></div></div>
+        </div>
+        <p class="small">Directions as you see them, standing behind the phone (looking where the rear camera looks).</p>
+        <p class="small">Tap what you saw. These chips only label the observation, they don't send anything to the gimbal.</p>
+        <div class="chips" id="effectChips"></div>
+        <div class="chiprow"><span class="small">How much?</span><div class="chips" id="magChips"></div></div>
+        <textarea id="obsNotes" class="notes" rows="2" placeholder="Anything else? e.g. 'tilted up then came back', 'only after 2 s', 'beeped twice'"></textarea>
+        <div class="row"><button class="btn primary" id="btnObsSave">Save observation</button>
+          <button class="btn" id="btnObsRepeat">Send it again</button>
+          <button class="btn ghost" id="btnObsSkip">Skip</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Timeline</h2>
+        <div class="filters">
+          <label><input type="checkbox" data-f="tx" checked>sent</label>
+          <label><input type="checkbox" data-f="button" checked>buttons</label>
+          <label><input type="checkbox" data-f="reply">replies</label>
+          <label><input type="checkbox" data-f="other" checked>other</label>
+          <label><input type="checkbox" data-f="status">status flags</label>
+        </div>
+      </div>
+      <form id="noteForm" class="noteform"><input id="noteInput" placeholder="Mark a moment: 'I'm turning the phone by hand now'…"><button class="btn">Mark</button></form>
+      <ol id="timeline" class="timeline"></ol>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Findings</h2><span class="hint mono" id="sessionName"></span></div>
+      <h3>Code → physical control</h3>
+      <div id="codeMap"></div>
+      <h3>Commands → what you saw</h3>
+      <div id="obsFindings"></div>
+      <h3>Controls → codes</h3>
+      <div id="btnFindings"></div>
+    </div>
+  </section>
+</div>
+</main>
+<div id="toast" role="status" class="toast"></div>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+<script src="devices.js"></script>
+<script src="net.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

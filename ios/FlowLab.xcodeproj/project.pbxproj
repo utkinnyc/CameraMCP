@@ -1,0 +1,1141 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00D19F753D797113BC2D8EE2 /* CameraDevice+Events.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29AC42D0291B25D10A9976CB /* CameraDevice+Events.swift */; };
+		02CFD9E2AF993D9199ECDF76 /* RulesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB161E79D00C9DCE74C9C09C /* RulesSection.swift */; };
+		065F91D89DD81D703666175A /* AddOnsPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3753E38E2B0457EF4B0BBA87 /* AddOnsPage.swift */; };
+		06D9E2FF39A72A92A041A5B1 /* WatchScript.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC514107998A61C36E1FD0CB /* WatchScript.swift */; };
+		0E7B74DFC48D6459387F130A /* CameraKit in Frameworks */ = {isa = PBXBuildFile; productRef = E403FA817222A203DA7771AC /* CameraKit */; };
+		10B8F3C0D0B34B34E15016C0 /* CameraDevice+Formats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A93868D10BE1727B1DE690C /* CameraDevice+Formats.swift */; };
+		18AE09A2C2FD038FE415FA7F /* DemoLight in Frameworks */ = {isa = PBXBuildFile; productRef = 29554D8D26A3855CD6CFAB6B /* DemoLight */; };
+		18C9BCC690980F3C2C4DA156 /* HubNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED2E398B12FC1EEF47A8D475 /* HubNetwork.swift */; };
+		1A6DC53835EAE286A888C979 /* WatchWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05FBFF1B0B500F81A4BF84EF /* WatchWire.swift */; };
+		1ADFA43C6EC81BF8EA32BCB2 /* CameraScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837ED311FAF15CDB7FF86861 /* CameraScreen.swift */; };
+		1EA7175E2A26801CF17887C0 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAED121BD1DD04EE1A1596BC /* Theme.swift */; };
+		1EEC79A46D61B2BB1315F6C2 /* RulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5AA43D5DF7657D606BF3E75 /* RulesTests.swift */; };
+		1F166FCE5C5771D9677D9F53 /* CameraAudioMetadataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E08A9253C9E742DC3FF9387 /* CameraAudioMetadataTests.swift */; };
+		25091EE22F1939CE38BD2CD6 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAED121BD1DD04EE1A1596BC /* Theme.swift */; };
+		2591CBA8FFBC94E662614F55 /* DeviceManager+Directory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F59E618A3D39C5E9A167386 /* DeviceManager+Directory.swift */; };
+		2D54D79D5EE8926BE6B1E9F6 /* DirectPeer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7737673AED5C561E9B7388B1 /* DirectPeer.swift */; };
+		2F61625D2E88887F88FF5F66 /* DemoLightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E62A206DCA128416992151B /* DemoLightTests.swift */; };
+		2F77C03B3346397E0A6183E8 /* WatchLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D86BB71D7AC1EC96D1359F9 /* WatchLog.swift */; };
+		3460019041F56EBDBFDE5E83 /* BrowserPairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5674592DDF6E69F601420883 /* BrowserPairing.swift */; };
+		34A687800490F98D62393D09 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13062B93699AC825C12BF7F1 /* RootView.swift */; };
+		362B6BD372C26EC03E078B57 /* RelayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8218CF93CF6D8EFF57012E3 /* RelayTests.swift */; };
+		418BD04E23A6CDDC3767F16C /* HubClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AAFFD4D8430B34F30FF8170 /* HubClient.swift */; };
+		459F6D982C50B1DDDC01343A /* DeviceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 174440533688BB65A9A84640 /* DeviceManager.swift */; };
+		4811138F046B5931EEC8A9AF /* DeviceManager+Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5DF0D397163E93B3D7C9108 /* DeviceManager+Motion.swift */; };
+		4827B7A357E11F87DE44FD43 /* BackgroundKeepAlive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B68F0FDD6D650176E70B113 /* BackgroundKeepAlive.swift */; };
+		485FCDB6166AC328699B3875 /* CameraHub in Frameworks */ = {isa = PBXBuildFile; productRef = F61680D0E27AC3C2E91F6E63 /* CameraHub */; };
+		4A69170D7ECA6B59CF7AFD71 /* CameraHub in Frameworks */ = {isa = PBXBuildFile; productRef = 058A04E1C16C5EDB635B612F /* CameraHub */; };
+		4A7D894CCFD7E6859AD35B00 /* LabHub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C86428E9D79137527CDDDD8 /* LabHub.swift */; };
+		4AC587AC527083DB42F4616D /* MotionLeaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B700E3F641314FCF4AEB1469 /* MotionLeaseTests.swift */; };
+		4BCC7E397EDCB67534BA8923 /* CaptureSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8868D05EEDE5F177494D321 /* CaptureSettings.swift */; };
+		4BF63A7B63399AB5E87C6C52 /* GimbalPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 431C30B5FDEA76D5C40C5A97 /* GimbalPanel.swift */; };
+		53F27744A240B51A2B1A60F6 /* DeviceFindingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 747EF0955F7C689EBCFCD19D /* DeviceFindingsTests.swift */; };
+		54ED341F2437ACE446344526 /* LocalDeviceIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C488FD0FAB7B0C2387D4BC16 /* LocalDeviceIntegrationTests.swift */; };
+		5AFC0F7DDF41B9F03DBE6117 /* WatchLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9573EF6AAD57C4E0F3E76536 /* WatchLink.swift */; };
+		5D9828D8AF59D748E00786B2 /* FlowLabApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5000081A60580754DE75A5F7 /* FlowLabApp.swift */; };
+		5E7ADDB579D7463C37D7F78B /* AddOnTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD040D193A9CC28A32C1A47 /* AddOnTests.swift */; };
+		5F95490FD2E9F58E39EBBA9F /* SensorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6C13147CE1693AE321F66CA /* SensorController.swift */; };
+		60CADAD0D115D5EBFD22D93E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A18BE32926B3922751A3DED5 /* Assets.xcassets */; };
+		61048C0145CEC49641840BA5 /* CaptureReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 050B64D3C016F98213935917 /* CaptureReview.swift */; };
+		61B1A2EAAC23F101E26C5C55 /* HubServerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4D8F88CDC514FFCCD3600A /* HubServerTests.swift */; };
+		645042AFDF7B742316D76B00 /* PhotoCopyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18EBA7DA8A52086C02D814D8 /* PhotoCopyTests.swift */; };
+		6EEC450DC3625CF3D493164C /* ProControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 404EDACF4CA48B959934B3E3 /* ProControls.swift */; };
+		6FB18710DB5A73422968BAAC /* CameraFormatDump.swift in Sources */ = {isa = PBXBuildFile; fileRef = 145CAE1437ED1F23B3D78EBC /* CameraFormatDump.swift */; };
+		7076E739CEAAD2FEA658EFA2 /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = F27FC0AD641F147BAA77493B /* CameraPreview.swift */; };
+		71B60892679CA1C7E5CFD8B6 /* DeviceContracts in Frameworks */ = {isa = PBXBuildFile; productRef = 412D810E922F818765686152 /* DeviceContracts */; };
+		745515F55CD4070B75CBF4B9 /* OAuthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69BC40BACF497F5D8B746361 /* OAuthTests.swift */; };
+		793A02A23C6A9B3D048ACCC0 /* FloorProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE34FF7FC1FC1879FBDE40F2 /* FloorProbe.swift */; };
+		7DC84FEA96C3CCAD375DBF55 /* BrowserLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03A82274B095709344EAF238 /* BrowserLink.swift */; };
+		7E75FB66BD90235837BFD6B8 /* FlowLabWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE8F1419201BC703C2FC500 /* FlowLabWatchApp.swift */; };
+		7F4AD5C680046738DF0BAFE1 /* PhoneSensorsDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75D176D07DA0524E4FDEA817 /* PhoneSensorsDevice.swift */; };
+		81AD816198C5B6572200525C /* CameraDevice+AudioMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4600DA0839E56FDCB2C08174 /* CameraDevice+AudioMetadata.swift */; };
+		868658B2DA96D0805FE29AB9 /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 5E383C9BD0F6B71603D1FFB8 /* WebRTC */; };
+		876E81F88F28F45216672FD1 /* HistogramOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1F37E692F1B4C5903ADB6A /* HistogramOverlay.swift */; };
+		88BEEA80E4273429E0E5E5C0 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 868D584C67D8E2DDA1EC77CC /* SettingsView.swift */; };
+		91CED5B82891904E8D8E4756 /* CameraOpticsControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E44D10424D6726DF983E829 /* CameraOpticsControls.swift */; };
+		93CCD217C6FE48D86BECD581 /* WebRTC-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = C322831CD98D68DFEEBBDBE6 /* WebRTC-LICENSE.txt */; };
+		945452CB5CEEBD19C07F7A59 /* CameraKit in Frameworks */ = {isa = PBXBuildFile; productRef = 743210FCE19E171843C7DA99 /* CameraKit */; };
+		A6F263EE9D96CF80537B2528 /* HubViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DEB42F7A1B83B155571050A /* HubViews.swift */; };
+		AAAC5BC62D4D359F8EBBED5F /* RelayLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36F212B757B90125603466DF /* RelayLink.swift */; };
+		AD161C5683AE26DC38140D37 /* FlowLabWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 5B359FD503B3F7BECDC5DB95 /* FlowLabWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AD5AE82188C873445646E48D /* SmartWheel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5E10805758EEEB8A5891AF1 /* SmartWheel.swift */; };
+		B323AD905E80ED7F7AACFA3E /* CameraScreenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C079BBA67E9832FA4132381D /* CameraScreenTests.swift */; };
+		B6249E5C2B0C1CA9CECCDFF7 /* HubServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B511BCA1FC9BAC029B9DA5DE /* HubServer.swift */; };
+		B64C7672D287F8AC2E0C7B21 /* DeviceManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C049F5BA73D2C90767E5D4A /* DeviceManagerTests.swift */; };
+		B6DC15EB409C99CBA601DFAD /* DeviceContracts in Frameworks */ = {isa = PBXBuildFile; productRef = 981D9E6631C73C91D2DD0C2C /* DeviceContracts */; };
+		B864B956754D02ED08F6243E /* TestConnectors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F467DDAD641D85F5270B0E22 /* TestConnectors.swift */; };
+		BCD95DE97A9B29D8E78B064E /* HubAccessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 843D21DDC0D2A21310141974 /* HubAccessTests.swift */; };
+		BFFCC7CF7F232AD99186527B /* LabDashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBBA47224A574A444AA749C6 /* LabDashboard.swift */; };
+		C0B0F6D8ECE3065117349BF4 /* HubOAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD3BC15EC678631E9553F82 /* HubOAuth.swift */; };
+		C70BD0109989685D42DF4563 /* ApprovalPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D4EB498A168E1957AFCA582 /* ApprovalPrompt.swift */; };
+		C834CA3121F859ADAC37991E /* MotionSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E07400AA0A6A9AFE57C4C85 /* MotionSample.swift */; };
+		CA69EB91B32BBA462A1B58FA /* AddOns.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C5594B16C55D51E48AACA06 /* AddOns.swift */; };
+		CDDD344254CD201D27BA8432 /* DeviceManager+Rules.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20779CB2447578A111BCDBE /* DeviceManager+Rules.swift */; };
+		D02AF3A92778427A1F704108 /* SensorControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A24B62DECAB47EE6CF7765B4 /* SensorControllerTests.swift */; };
+		D083A2FCC53278E7127E95DF /* HeightMeasurement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B9C9DB181308F1335E6CC90 /* HeightMeasurement.swift */; };
+		D37D0F60FCB42BF1B2735736 /* CameraSettingsPresets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D454B4F7C74D704719E8446 /* CameraSettingsPresets.swift */; };
+		D3800AF78E89FBBF3D3AABF1 /* PairingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2A54602FA3E48B245659FBA /* PairingView.swift */; };
+		D7068CF937CECEBF71AFCAFE /* CameraDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 814E0553DB0D8148CB30ADDB /* CameraDevice.swift */; };
+		DBD6F41C74882C626EA92F4C /* CameraMonitoringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BB4B6438614C170102992E5 /* CameraMonitoringTests.swift */; };
+		DC51F6CE1FA49CE701F845E2 /* WatchWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05FBFF1B0B500F81A4BF84EF /* WatchWire.swift */; };
+		E4F9787ED8787F61B83714E9 /* CameraProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6478AED4B98A607813292AE /* CameraProfileTests.swift */; };
+		E59269942F8A11D8FD9240E3 /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7471B32A29CB217259BD6ED /* WatchBridge.swift */; };
+		E6988CFD680D8AB583721389 /* Pages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 604A75CF7AF9B51BFD23C863 /* Pages.swift */; };
+		E7D070FAB62942AF2917144B /* CameraOpticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7747AC8930C96EEFBC28A9ED /* CameraOpticsTests.swift */; };
+		F0B1D563F4000CE71E4D5B67 /* HubModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FA96EE6C8E4FCA579B7D417 /* HubModels.swift */; };
+		F50D2D26E4F52B6414905710 /* RelayIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10CA9022E9D43BC38C3E4521 /* RelayIdentity.swift */; };
+		F70563D3E9729568211B5647 /* Connectors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 861750C95B4AB6DA50C07FA5 /* Connectors.swift */; };
+		FC99B8F279BEF23F2F0D5BFC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55345DFDB65527F22A302334 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		54B7332AFBEC495E1F94D031 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8598AC1F7B40F71FAD5091B2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9980FADADF265AE28F240987;
+			remoteInfo = FlowLab;
+		};
+		7A5E4679CA8A644A0DF1DF26 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8598AC1F7B40F71FAD5091B2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E8324528D56B408C7DCC3403;
+			remoteInfo = FlowLabWatch;
+		};
+		90B97A7F459A142FC82BDA48 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8598AC1F7B40F71FAD5091B2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9980FADADF265AE28F240987;
+			remoteInfo = FlowLab;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		53FF15931154724F66ADFD91 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				AD161C5683AE26DC38140D37 /* FlowLabWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		03A82274B095709344EAF238 /* BrowserLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserLink.swift; sourceTree = "<group>"; };
+		050B64D3C016F98213935917 /* CaptureReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureReview.swift; sourceTree = "<group>"; };
+		05FBFF1B0B500F81A4BF84EF /* WatchWire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchWire.swift; sourceTree = "<group>"; };
+		09C96BAB04CFC2139B0B72DB /* CameraMCPKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CameraMCPKit; path = Packages/CameraMCPKit; sourceTree = SOURCE_ROOT; };
+		0C049F5BA73D2C90767E5D4A /* DeviceManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceManagerTests.swift; sourceTree = "<group>"; };
+		0E1F37E692F1B4C5903ADB6A /* HistogramOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistogramOverlay.swift; sourceTree = "<group>"; };
+		0E62A206DCA128416992151B /* DemoLightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoLightTests.swift; sourceTree = "<group>"; };
+		10CA9022E9D43BC38C3E4521 /* RelayIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelayIdentity.swift; sourceTree = "<group>"; };
+		13062B93699AC825C12BF7F1 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		145CAE1437ED1F23B3D78EBC /* CameraFormatDump.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraFormatDump.swift; sourceTree = "<group>"; };
+		174440533688BB65A9A84640 /* DeviceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceManager.swift; sourceTree = "<group>"; };
+		18EBA7DA8A52086C02D814D8 /* PhotoCopyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCopyTests.swift; sourceTree = "<group>"; };
+		1AD3BC15EC678631E9553F82 /* HubOAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HubOAuth.swift; sourceTree = "<group>"; };
+		29AC42D0291B25D10A9976CB /* CameraDevice+Events.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CameraDevice+Events.swift"; sourceTree = "<group>"; };
+		2B9C9DB181308F1335E6CC90 /* HeightMeasurement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeightMeasurement.swift; sourceTree = "<group>"; };
+		2C86428E9D79137527CDDDD8 /* LabHub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabHub.swift; sourceTree = "<group>"; };
+		36F212B757B90125603466DF /* RelayLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelayLink.swift; sourceTree = "<group>"; };
+		3753E38E2B0457EF4B0BBA87 /* AddOnsPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddOnsPage.swift; sourceTree = "<group>"; };
+		3C5594B16C55D51E48AACA06 /* AddOns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddOns.swift; sourceTree = "<group>"; };
+		3E07400AA0A6A9AFE57C4C85 /* MotionSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionSample.swift; sourceTree = "<group>"; };
+		3E08A9253C9E742DC3FF9387 /* CameraAudioMetadataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraAudioMetadataTests.swift; sourceTree = "<group>"; };
+		404EDACF4CA48B959934B3E3 /* ProControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProControls.swift; sourceTree = "<group>"; };
+		431C30B5FDEA76D5C40C5A97 /* GimbalPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GimbalPanel.swift; sourceTree = "<group>"; };
+		4600DA0839E56FDCB2C08174 /* CameraDevice+AudioMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CameraDevice+AudioMetadata.swift"; sourceTree = "<group>"; };
+		4F59E618A3D39C5E9A167386 /* DeviceManager+Directory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DeviceManager+Directory.swift"; sourceTree = "<group>"; };
+		4FA96EE6C8E4FCA579B7D417 /* HubModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HubModels.swift; sourceTree = "<group>"; };
+		5000081A60580754DE75A5F7 /* FlowLabApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLabApp.swift; sourceTree = "<group>"; };
+		55345DFDB65527F22A302334 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		566580941D0C456D89698397 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5674592DDF6E69F601420883 /* BrowserPairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserPairing.swift; sourceTree = "<group>"; };
+		5A4D8F88CDC514FFCCD3600A /* HubServerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HubServerTests.swift; sourceTree = "<group>"; };
+		5AAFFD4D8430B34F30FF8170 /* HubClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HubClient.swift; sourceTree = "<group>"; };
+		5B359FD503B3F7BECDC5DB95 /* FlowLabWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlowLabWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5D4EB498A168E1957AFCA582 /* ApprovalPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApprovalPrompt.swift; sourceTree = "<group>"; };
+		5D86BB71D7AC1EC96D1359F9 /* WatchLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLog.swift; sourceTree = "<group>"; };
+		5E44D10424D6726DF983E829 /* CameraOpticsControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraOpticsControls.swift; sourceTree = "<group>"; };
+		604A75CF7AF9B51BFD23C863 /* Pages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pages.swift; sourceTree = "<group>"; };
+		69BC40BACF497F5D8B746361 /* OAuthTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthTests.swift; sourceTree = "<group>"; };
+		6DEB42F7A1B83B155571050A /* HubViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HubViews.swift; sourceTree = "<group>"; };
+		747EF0955F7C689EBCFCD19D /* DeviceFindingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceFindingsTests.swift; sourceTree = "<group>"; };
+		75D176D07DA0524E4FDEA817 /* PhoneSensorsDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSensorsDevice.swift; sourceTree = "<group>"; };
+		7737673AED5C561E9B7388B1 /* DirectPeer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectPeer.swift; sourceTree = "<group>"; };
+		7747AC8930C96EEFBC28A9ED /* CameraOpticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraOpticsTests.swift; sourceTree = "<group>"; };
+		7CD040D193A9CC28A32C1A47 /* AddOnTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddOnTests.swift; sourceTree = "<group>"; };
+		80EA235480A76A955C5AFF8A /* CameraMCPUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CameraMCPUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		814E0553DB0D8148CB30ADDB /* CameraDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraDevice.swift; sourceTree = "<group>"; };
+		837ED311FAF15CDB7FF86861 /* CameraScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraScreen.swift; sourceTree = "<group>"; };
+		843D21DDC0D2A21310141974 /* HubAccessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HubAccessTests.swift; sourceTree = "<group>"; };
+		861750C95B4AB6DA50C07FA5 /* Connectors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Connectors.swift; sourceTree = "<group>"; };
+		868D584C67D8E2DDA1EC77CC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		8A93868D10BE1727B1DE690C /* CameraDevice+Formats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CameraDevice+Formats.swift"; sourceTree = "<group>"; };
+		8B68F0FDD6D650176E70B113 /* BackgroundKeepAlive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundKeepAlive.swift; sourceTree = "<group>"; };
+		8BB4B6438614C170102992E5 /* CameraMonitoringTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraMonitoringTests.swift; sourceTree = "<group>"; };
+		8D454B4F7C74D704719E8446 /* CameraSettingsPresets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraSettingsPresets.swift; sourceTree = "<group>"; };
+		9573EF6AAD57C4E0F3E76536 /* WatchLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLink.swift; sourceTree = "<group>"; };
+		A18BE32926B3922751A3DED5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A20779CB2447578A111BCDBE /* DeviceManager+Rules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DeviceManager+Rules.swift"; sourceTree = "<group>"; };
+		A24B62DECAB47EE6CF7765B4 /* SensorControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorControllerTests.swift; sourceTree = "<group>"; };
+		A6478AED4B98A607813292AE /* CameraProfileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraProfileTests.swift; sourceTree = "<group>"; };
+		A8868D05EEDE5F177494D321 /* CaptureSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureSettings.swift; sourceTree = "<group>"; };
+		AC514107998A61C36E1FD0CB /* WatchScript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchScript.swift; sourceTree = "<group>"; };
+		B511BCA1FC9BAC029B9DA5DE /* HubServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HubServer.swift; sourceTree = "<group>"; };
+		B5AA43D5DF7657D606BF3E75 /* RulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesTests.swift; sourceTree = "<group>"; };
+		B700E3F641314FCF4AEB1469 /* MotionLeaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionLeaseTests.swift; sourceTree = "<group>"; };
+		B7471B32A29CB217259BD6ED /* WatchBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
+		B8218CF93CF6D8EFF57012E3 /* RelayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelayTests.swift; sourceTree = "<group>"; };
+		BE34FF7FC1FC1879FBDE40F2 /* FloorProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloorProbe.swift; sourceTree = "<group>"; };
+		C079BBA67E9832FA4132381D /* CameraScreenTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraScreenTests.swift; sourceTree = "<group>"; };
+		C322831CD98D68DFEEBBDBE6 /* WebRTC-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "WebRTC-LICENSE.txt"; sourceTree = "<group>"; };
+		C488FD0FAB7B0C2387D4BC16 /* LocalDeviceIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalDeviceIntegrationTests.swift; sourceTree = "<group>"; };
+		C5E10805758EEEB8A5891AF1 /* SmartWheel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartWheel.swift; sourceTree = "<group>"; };
+		CA8319FAAC2EF28454D61FEE /* FlowLabTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FlowLabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DBBA47224A574A444AA749C6 /* LabDashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabDashboard.swift; sourceTree = "<group>"; };
+		E2A54602FA3E48B245659FBA /* PairingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingView.swift; sourceTree = "<group>"; };
+		E5DF0D397163E93B3D7C9108 /* DeviceManager+Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DeviceManager+Motion.swift"; sourceTree = "<group>"; };
+		E6C13147CE1693AE321F66CA /* SensorController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorController.swift; sourceTree = "<group>"; };
+		EAED121BD1DD04EE1A1596BC /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		EB161E79D00C9DCE74C9C09C /* RulesSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesSection.swift; sourceTree = "<group>"; };
+		ED2E398B12FC1EEF47A8D475 /* HubNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HubNetwork.swift; sourceTree = "<group>"; };
+		EDE8F1419201BC703C2FC500 /* FlowLabWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLabWatchApp.swift; sourceTree = "<group>"; };
+		F0DA27AB01DD7FD9F9D1E792 /* FlowLab.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FlowLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F27FC0AD641F147BAA77493B /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
+		F467DDAD641D85F5270B0E22 /* TestConnectors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestConnectors.swift; sourceTree = "<group>"; };
+		F9965B3C1D37C6B02407241A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AE21C4B433B514886BC64443 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E7B74DFC48D6459387F130A /* CameraKit in Frameworks */,
+				71B60892679CA1C7E5CFD8B6 /* DeviceContracts in Frameworks */,
+				485FCDB6166AC328699B3875 /* CameraHub in Frameworks */,
+				18AE09A2C2FD038FE415FA7F /* DemoLight in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D883573CFC04EAC02622D2A3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				945452CB5CEEBD19C07F7A59 /* CameraKit in Frameworks */,
+				868658B2DA96D0805FE29AB9 /* WebRTC in Frameworks */,
+				B6DC15EB409C99CBA601DFAD /* DeviceContracts in Frameworks */,
+				4A69170D7ECA6B59CF7AFD71 /* CameraHub in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		08BB3A333CD46F57BF722A52 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				3753E38E2B0457EF4B0BBA87 /* AddOnsPage.swift */,
+				5D4EB498A168E1957AFCA582 /* ApprovalPrompt.swift */,
+				5674592DDF6E69F601420883 /* BrowserPairing.swift */,
+				837ED311FAF15CDB7FF86861 /* CameraScreen.swift */,
+				050B64D3C016F98213935917 /* CaptureReview.swift */,
+				A8868D05EEDE5F177494D321 /* CaptureSettings.swift */,
+				431C30B5FDEA76D5C40C5A97 /* GimbalPanel.swift */,
+				0E1F37E692F1B4C5903ADB6A /* HistogramOverlay.swift */,
+				6DEB42F7A1B83B155571050A /* HubViews.swift */,
+				DBBA47224A574A444AA749C6 /* LabDashboard.swift */,
+				E2A54602FA3E48B245659FBA /* PairingView.swift */,
+				404EDACF4CA48B959934B3E3 /* ProControls.swift */,
+				13062B93699AC825C12BF7F1 /* RootView.swift */,
+				EB161E79D00C9DCE74C9C09C /* RulesSection.swift */,
+				868D584C67D8E2DDA1EC77CC /* SettingsView.swift */,
+				C5E10805758EEEB8A5891AF1 /* SmartWheel.swift */,
+				EAED121BD1DD04EE1A1596BC /* Theme.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		1389050E6AD4AA66EF949D52 /* Devices */ = {
+			isa = PBXGroup;
+			children = (
+				814E0553DB0D8148CB30ADDB /* CameraDevice.swift */,
+				4600DA0839E56FDCB2C08174 /* CameraDevice+AudioMetadata.swift */,
+				29AC42D0291B25D10A9976CB /* CameraDevice+Events.swift */,
+				8A93868D10BE1727B1DE690C /* CameraDevice+Formats.swift */,
+				174440533688BB65A9A84640 /* DeviceManager.swift */,
+				4F59E618A3D39C5E9A167386 /* DeviceManager+Directory.swift */,
+				E5DF0D397163E93B3D7C9108 /* DeviceManager+Motion.swift */,
+				A20779CB2447578A111BCDBE /* DeviceManager+Rules.swift */,
+				BE34FF7FC1FC1879FBDE40F2 /* FloorProbe.swift */,
+				75D176D07DA0524E4FDEA817 /* PhoneSensorsDevice.swift */,
+				751A305A623C98EE9C714E5E /* Sensors */,
+			);
+			path = Devices;
+			sourceTree = "<group>";
+		};
+		1762FD4E48C412CACE7C2AB7 /* ThirdParty */ = {
+			isa = PBXGroup;
+			children = (
+				C322831CD98D68DFEEBBDBE6 /* WebRTC-LICENSE.txt */,
+			);
+			path = ThirdParty;
+			sourceTree = "<group>";
+		};
+		22AA629D966A5255934BD329 /* FlowLab */ = {
+			isa = PBXGroup;
+			children = (
+				A18BE32926B3922751A3DED5 /* Assets.xcassets */,
+				566580941D0C456D89698397 /* Info.plist */,
+				6B01D515162AAA89BB696E7F /* App */,
+				9BF6392864AA46B4EB94B5CC /* Camera */,
+				1389050E6AD4AA66EF949D52 /* Devices */,
+				AFEF53C00CA18A094BEE3287 /* Hub */,
+				9F59E23326E3B363FA154F3D /* Peer */,
+				632191AC2BEAFA540FEEC5DD /* Support */,
+				1762FD4E48C412CACE7C2AB7 /* ThirdParty */,
+				08BB3A333CD46F57BF722A52 /* UI */,
+				9831E515A253F3AB48E5B2F4 /* Watch */,
+			);
+			path = FlowLab;
+			sourceTree = "<group>";
+		};
+		2A97DBF0EB698F85F3055B60 = {
+			isa = PBXGroup;
+			children = (
+				F6D4653198FA0F0E2BA839CC /* CameraMCPUITests */,
+				22AA629D966A5255934BD329 /* FlowLab */,
+				706B995EED9EC3890E39F261 /* FlowLabTests */,
+				C72EF3F8B6F78890ADD1872B /* FlowLabWatch */,
+				35DC79984696BB0D050D985D /* Packages */,
+				A6EAAD3EE41F2C4EF11F9197 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		35DC79984696BB0D050D985D /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				09C96BAB04CFC2139B0B72DB /* CameraMCPKit */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		39F6693FE8763E65856BB07C /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				ED2E398B12FC1EEF47A8D475 /* HubNetwork.swift */,
+				1AD3BC15EC678631E9553F82 /* HubOAuth.swift */,
+				B511BCA1FC9BAC029B9DA5DE /* HubServer.swift */,
+				2C86428E9D79137527CDDDD8 /* LabHub.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		632191AC2BEAFA540FEEC5DD /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				8B68F0FDD6D650176E70B113 /* BackgroundKeepAlive.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		6B01D515162AAA89BB696E7F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3C5594B16C55D51E48AACA06 /* AddOns.swift */,
+				861750C95B4AB6DA50C07FA5 /* Connectors.swift */,
+				5000081A60580754DE75A5F7 /* FlowLabApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		706B995EED9EC3890E39F261 /* FlowLabTests */ = {
+			isa = PBXGroup;
+			children = (
+				7CD040D193A9CC28A32C1A47 /* AddOnTests.swift */,
+				3E08A9253C9E742DC3FF9387 /* CameraAudioMetadataTests.swift */,
+				8BB4B6438614C170102992E5 /* CameraMonitoringTests.swift */,
+				7747AC8930C96EEFBC28A9ED /* CameraOpticsTests.swift */,
+				A6478AED4B98A607813292AE /* CameraProfileTests.swift */,
+				0E62A206DCA128416992151B /* DemoLightTests.swift */,
+				747EF0955F7C689EBCFCD19D /* DeviceFindingsTests.swift */,
+				0C049F5BA73D2C90767E5D4A /* DeviceManagerTests.swift */,
+				843D21DDC0D2A21310141974 /* HubAccessTests.swift */,
+				5A4D8F88CDC514FFCCD3600A /* HubServerTests.swift */,
+				C488FD0FAB7B0C2387D4BC16 /* LocalDeviceIntegrationTests.swift */,
+				B700E3F641314FCF4AEB1469 /* MotionLeaseTests.swift */,
+				69BC40BACF497F5D8B746361 /* OAuthTests.swift */,
+				18EBA7DA8A52086C02D814D8 /* PhotoCopyTests.swift */,
+				B8218CF93CF6D8EFF57012E3 /* RelayTests.swift */,
+				B5AA43D5DF7657D606BF3E75 /* RulesTests.swift */,
+				A24B62DECAB47EE6CF7765B4 /* SensorControllerTests.swift */,
+				F467DDAD641D85F5270B0E22 /* TestConnectors.swift */,
+			);
+			path = FlowLabTests;
+			sourceTree = "<group>";
+		};
+		751A305A623C98EE9C714E5E /* Sensors */ = {
+			isa = PBXGroup;
+			children = (
+				2B9C9DB181308F1335E6CC90 /* HeightMeasurement.swift */,
+				3E07400AA0A6A9AFE57C4C85 /* MotionSample.swift */,
+				E6C13147CE1693AE321F66CA /* SensorController.swift */,
+			);
+			path = Sensors;
+			sourceTree = "<group>";
+		};
+		9831E515A253F3AB48E5B2F4 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				B7471B32A29CB217259BD6ED /* WatchBridge.swift */,
+				05FBFF1B0B500F81A4BF84EF /* WatchWire.swift */,
+			);
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		9BF6392864AA46B4EB94B5CC /* Camera */ = {
+			isa = PBXGroup;
+			children = (
+				145CAE1437ED1F23B3D78EBC /* CameraFormatDump.swift */,
+				5E44D10424D6726DF983E829 /* CameraOpticsControls.swift */,
+				F27FC0AD641F147BAA77493B /* CameraPreview.swift */,
+				8D454B4F7C74D704719E8446 /* CameraSettingsPresets.swift */,
+			);
+			path = Camera;
+			sourceTree = "<group>";
+		};
+		9F59E23326E3B363FA154F3D /* Peer */ = {
+			isa = PBXGroup;
+			children = (
+				03A82274B095709344EAF238 /* BrowserLink.swift */,
+				7737673AED5C561E9B7388B1 /* DirectPeer.swift */,
+			);
+			path = Peer;
+			sourceTree = "<group>";
+		};
+		A6EAAD3EE41F2C4EF11F9197 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				80EA235480A76A955C5AFF8A /* CameraMCPUITests.xctest */,
+				F0DA27AB01DD7FD9F9D1E792 /* FlowLab.app */,
+				CA8319FAAC2EF28454D61FEE /* FlowLabTests.xctest */,
+				5B359FD503B3F7BECDC5DB95 /* FlowLabWatch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AFEF53C00CA18A094BEE3287 /* Hub */ = {
+			isa = PBXGroup;
+			children = (
+				5AAFFD4D8430B34F30FF8170 /* HubClient.swift */,
+				4FA96EE6C8E4FCA579B7D417 /* HubModels.swift */,
+				39F6693FE8763E65856BB07C /* Engine */,
+				D33E06B5723F538A8F08BAF8 /* Relay */,
+			);
+			path = Hub;
+			sourceTree = "<group>";
+		};
+		C72EF3F8B6F78890ADD1872B /* FlowLabWatch */ = {
+			isa = PBXGroup;
+			children = (
+				55345DFDB65527F22A302334 /* Assets.xcassets */,
+				EDE8F1419201BC703C2FC500 /* FlowLabWatchApp.swift */,
+				F9965B3C1D37C6B02407241A /* Info.plist */,
+				604A75CF7AF9B51BFD23C863 /* Pages.swift */,
+				9573EF6AAD57C4E0F3E76536 /* WatchLink.swift */,
+				5D86BB71D7AC1EC96D1359F9 /* WatchLog.swift */,
+				AC514107998A61C36E1FD0CB /* WatchScript.swift */,
+			);
+			path = FlowLabWatch;
+			sourceTree = "<group>";
+		};
+		D33E06B5723F538A8F08BAF8 /* Relay */ = {
+			isa = PBXGroup;
+			children = (
+				10CA9022E9D43BC38C3E4521 /* RelayIdentity.swift */,
+				36F212B757B90125603466DF /* RelayLink.swift */,
+			);
+			path = Relay;
+			sourceTree = "<group>";
+		};
+		F6D4653198FA0F0E2BA839CC /* CameraMCPUITests */ = {
+			isa = PBXGroup;
+			children = (
+				C079BBA67E9832FA4132381D /* CameraScreenTests.swift */,
+			);
+			path = CameraMCPUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3E374FACB8794E47A81E0E47 /* FlowLabTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 13D2F00B7FB74FD490A55079 /* Build configuration list for PBXNativeTarget "FlowLabTests" */;
+			buildPhases = (
+				A7B1FA481EC5B017F48C0A16 /* Sources */,
+				AE21C4B433B514886BC64443 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5897FD9537083D413712568C /* PBXTargetDependency */,
+			);
+			name = FlowLabTests;
+			packageProductDependencies = (
+				E403FA817222A203DA7771AC /* CameraKit */,
+				412D810E922F818765686152 /* DeviceContracts */,
+				F61680D0E27AC3C2E91F6E63 /* CameraHub */,
+				29554D8D26A3855CD6CFAB6B /* DemoLight */,
+			);
+			productName = FlowLabTests;
+			productReference = CA8319FAAC2EF28454D61FEE /* FlowLabTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		9980FADADF265AE28F240987 /* FlowLab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D140C254B3560B8800B609DB /* Build configuration list for PBXNativeTarget "FlowLab" */;
+			buildPhases = (
+				3C699000DB6B3A999F492C11 /* Sources */,
+				EFA36BA741F8F83942861836 /* Resources */,
+				D883573CFC04EAC02622D2A3 /* Frameworks */,
+				53FF15931154724F66ADFD91 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1E66989FC80E065DEEF2B737 /* PBXTargetDependency */,
+			);
+			name = FlowLab;
+			packageProductDependencies = (
+				743210FCE19E171843C7DA99 /* CameraKit */,
+				5E383C9BD0F6B71603D1FFB8 /* WebRTC */,
+				981D9E6631C73C91D2DD0C2C /* DeviceContracts */,
+				058A04E1C16C5EDB635B612F /* CameraHub */,
+			);
+			productName = FlowLab;
+			productReference = F0DA27AB01DD7FD9F9D1E792 /* FlowLab.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B62D541E1436750250FE4FE7 /* CameraMCPUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 28CBD3D336928FA295DAF5BF /* Build configuration list for PBXNativeTarget "CameraMCPUITests" */;
+			buildPhases = (
+				D76C6BC8753E5D232A7C5149 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A321E12DDADC78C4C3D8FF16 /* PBXTargetDependency */,
+			);
+			name = CameraMCPUITests;
+			packageProductDependencies = (
+			);
+			productName = CameraMCPUITests;
+			productReference = 80EA235480A76A955C5AFF8A /* CameraMCPUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		E8324528D56B408C7DCC3403 /* FlowLabWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 85987434ADB1C18A80FFD7C5 /* Build configuration list for PBXNativeTarget "FlowLabWatch" */;
+			buildPhases = (
+				D7930FA31D279DB30047984D /* Sources */,
+				D7F390D95EB97C6F4C8CB997 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlowLabWatch;
+			packageProductDependencies = (
+			);
+			productName = FlowLabWatch;
+			productReference = 5B359FD503B3F7BECDC5DB95 /* FlowLabWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8598AC1F7B40F71FAD5091B2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3E374FACB8794E47A81E0E47 = {
+						ProvisioningStyle = Automatic;
+					};
+					9980FADADF265AE28F240987 = {
+						ProvisioningStyle = Automatic;
+					};
+					B62D541E1436750250FE4FE7 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 9980FADADF265AE28F240987;
+					};
+					E8324528D56B408C7DCC3403 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 9775411E6C1D334E95638156 /* Build configuration list for PBXProject "FlowLab" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2A97DBF0EB698F85F3055B60;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2ADC044888C376970E5D9C19 /* XCRemoteSwiftPackageReference "CameraKit" */,
+				F00BEF324CE2C8E731CA8591 /* XCRemoteSwiftPackageReference "WebRTC" */,
+				77DC352FABD8C8A8557DCAE8 /* XCLocalSwiftPackageReference "Packages/CameraMCPKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A6EAAD3EE41F2C4EF11F9197 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9980FADADF265AE28F240987 /* FlowLab */,
+				3E374FACB8794E47A81E0E47 /* FlowLabTests */,
+				E8324528D56B408C7DCC3403 /* FlowLabWatch */,
+				B62D541E1436750250FE4FE7 /* CameraMCPUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D7F390D95EB97C6F4C8CB997 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FC99B8F279BEF23F2F0D5BFC /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EFA36BA741F8F83942861836 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				60CADAD0D115D5EBFD22D93E /* Assets.xcassets in Resources */,
+				93CCD217C6FE48D86BECD581 /* WebRTC-LICENSE.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3C699000DB6B3A999F492C11 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA69EB91B32BBA462A1B58FA /* AddOns.swift in Sources */,
+				065F91D89DD81D703666175A /* AddOnsPage.swift in Sources */,
+				C70BD0109989685D42DF4563 /* ApprovalPrompt.swift in Sources */,
+				4827B7A357E11F87DE44FD43 /* BackgroundKeepAlive.swift in Sources */,
+				7DC84FEA96C3CCAD375DBF55 /* BrowserLink.swift in Sources */,
+				3460019041F56EBDBFDE5E83 /* BrowserPairing.swift in Sources */,
+				81AD816198C5B6572200525C /* CameraDevice+AudioMetadata.swift in Sources */,
+				00D19F753D797113BC2D8EE2 /* CameraDevice+Events.swift in Sources */,
+				10B8F3C0D0B34B34E15016C0 /* CameraDevice+Formats.swift in Sources */,
+				D7068CF937CECEBF71AFCAFE /* CameraDevice.swift in Sources */,
+				6FB18710DB5A73422968BAAC /* CameraFormatDump.swift in Sources */,
+				91CED5B82891904E8D8E4756 /* CameraOpticsControls.swift in Sources */,
+				7076E739CEAAD2FEA658EFA2 /* CameraPreview.swift in Sources */,
+				1ADFA43C6EC81BF8EA32BCB2 /* CameraScreen.swift in Sources */,
+				D37D0F60FCB42BF1B2735736 /* CameraSettingsPresets.swift in Sources */,
+				61048C0145CEC49641840BA5 /* CaptureReview.swift in Sources */,
+				4BCC7E397EDCB67534BA8923 /* CaptureSettings.swift in Sources */,
+				F70563D3E9729568211B5647 /* Connectors.swift in Sources */,
+				2591CBA8FFBC94E662614F55 /* DeviceManager+Directory.swift in Sources */,
+				4811138F046B5931EEC8A9AF /* DeviceManager+Motion.swift in Sources */,
+				CDDD344254CD201D27BA8432 /* DeviceManager+Rules.swift in Sources */,
+				459F6D982C50B1DDDC01343A /* DeviceManager.swift in Sources */,
+				2D54D79D5EE8926BE6B1E9F6 /* DirectPeer.swift in Sources */,
+				793A02A23C6A9B3D048ACCC0 /* FloorProbe.swift in Sources */,
+				5D9828D8AF59D748E00786B2 /* FlowLabApp.swift in Sources */,
+				4BF63A7B63399AB5E87C6C52 /* GimbalPanel.swift in Sources */,
+				D083A2FCC53278E7127E95DF /* HeightMeasurement.swift in Sources */,
+				876E81F88F28F45216672FD1 /* HistogramOverlay.swift in Sources */,
+				418BD04E23A6CDDC3767F16C /* HubClient.swift in Sources */,
+				F0B1D563F4000CE71E4D5B67 /* HubModels.swift in Sources */,
+				18C9BCC690980F3C2C4DA156 /* HubNetwork.swift in Sources */,
+				C0B0F6D8ECE3065117349BF4 /* HubOAuth.swift in Sources */,
+				B6249E5C2B0C1CA9CECCDFF7 /* HubServer.swift in Sources */,
+				A6F263EE9D96CF80537B2528 /* HubViews.swift in Sources */,
+				BFFCC7CF7F232AD99186527B /* LabDashboard.swift in Sources */,
+				4A7D894CCFD7E6859AD35B00 /* LabHub.swift in Sources */,
+				C834CA3121F859ADAC37991E /* MotionSample.swift in Sources */,
+				D3800AF78E89FBBF3D3AABF1 /* PairingView.swift in Sources */,
+				7F4AD5C680046738DF0BAFE1 /* PhoneSensorsDevice.swift in Sources */,
+				6EEC450DC3625CF3D493164C /* ProControls.swift in Sources */,
+				F50D2D26E4F52B6414905710 /* RelayIdentity.swift in Sources */,
+				AAAC5BC62D4D359F8EBBED5F /* RelayLink.swift in Sources */,
+				34A687800490F98D62393D09 /* RootView.swift in Sources */,
+				02CFD9E2AF993D9199ECDF76 /* RulesSection.swift in Sources */,
+				5F95490FD2E9F58E39EBBA9F /* SensorController.swift in Sources */,
+				88BEEA80E4273429E0E5E5C0 /* SettingsView.swift in Sources */,
+				AD5AE82188C873445646E48D /* SmartWheel.swift in Sources */,
+				25091EE22F1939CE38BD2CD6 /* Theme.swift in Sources */,
+				E59269942F8A11D8FD9240E3 /* WatchBridge.swift in Sources */,
+				1A6DC53835EAE286A888C979 /* WatchWire.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A7B1FA481EC5B017F48C0A16 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E7ADDB579D7463C37D7F78B /* AddOnTests.swift in Sources */,
+				1F166FCE5C5771D9677D9F53 /* CameraAudioMetadataTests.swift in Sources */,
+				DBD6F41C74882C626EA92F4C /* CameraMonitoringTests.swift in Sources */,
+				E7D070FAB62942AF2917144B /* CameraOpticsTests.swift in Sources */,
+				E4F9787ED8787F61B83714E9 /* CameraProfileTests.swift in Sources */,
+				2F61625D2E88887F88FF5F66 /* DemoLightTests.swift in Sources */,
+				53F27744A240B51A2B1A60F6 /* DeviceFindingsTests.swift in Sources */,
+				B64C7672D287F8AC2E0C7B21 /* DeviceManagerTests.swift in Sources */,
+				BCD95DE97A9B29D8E78B064E /* HubAccessTests.swift in Sources */,
+				61B1A2EAAC23F101E26C5C55 /* HubServerTests.swift in Sources */,
+				54ED341F2437ACE446344526 /* LocalDeviceIntegrationTests.swift in Sources */,
+				4AC587AC527083DB42F4616D /* MotionLeaseTests.swift in Sources */,
+				745515F55CD4070B75CBF4B9 /* OAuthTests.swift in Sources */,
+				645042AFDF7B742316D76B00 /* PhotoCopyTests.swift in Sources */,
+				362B6BD372C26EC03E078B57 /* RelayTests.swift in Sources */,
+				1EEC79A46D61B2BB1315F6C2 /* RulesTests.swift in Sources */,
+				D02AF3A92778427A1F704108 /* SensorControllerTests.swift in Sources */,
+				B864B956754D02ED08F6243E /* TestConnectors.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D76C6BC8753E5D232A7C5149 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B323AD905E80ED7F7AACFA3E /* CameraScreenTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D7930FA31D279DB30047984D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E75FB66BD90235837BFD6B8 /* FlowLabWatchApp.swift in Sources */,
+				E6988CFD680D8AB583721389 /* Pages.swift in Sources */,
+				1EA7175E2A26801CF17887C0 /* Theme.swift in Sources */,
+				5AFC0F7DDF41B9F03DBE6117 /* WatchLink.swift in Sources */,
+				2F77C03B3346397E0A6183E8 /* WatchLog.swift in Sources */,
+				06D9E2FF39A72A92A041A5B1 /* WatchScript.swift in Sources */,
+				DC51F6CE1FA49CE701F845E2 /* WatchWire.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1E66989FC80E065DEEF2B737 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E8324528D56B408C7DCC3403 /* FlowLabWatch */;
+			targetProxy = 7A5E4679CA8A644A0DF1DF26 /* PBXContainerItemProxy */;
+		};
+		5897FD9537083D413712568C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9980FADADF265AE28F240987 /* FlowLab */;
+			targetProxy = 54B7332AFBEC495E1F94D031 /* PBXContainerItemProxy */;
+		};
+		A321E12DDADC78C4C3D8FF16 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9980FADADF265AE28F240987 /* FlowLab */;
+			targetProxy = 90B97A7F459A142FC82BDA48 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0A3B967BDDD920A0B28BB9BA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 10;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		3FE4AE426AB199B6E5B9B401 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.CameraMCPUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = FlowLab;
+			};
+			name = Release;
+		};
+		53979E721826E99F06D79720 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = FlowLab/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.FlowLab;
+				PRODUCT_NAME = FlowLab;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		53E01CC703CBD0387117C790 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.FlowLabTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FlowLab.app/FlowLab";
+			};
+			name = Release;
+		};
+		5EDD2CB5B61839698AEABCFC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 10;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		75F51F08AE35ABF54A4FE7DE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = FlowLab/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.FlowLab;
+				PRODUCT_NAME = FlowLab;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D182AD0F71C57C082A1C2D69 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = FlowLabWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.FlowLab.watchkitapp;
+				PRODUCT_NAME = FlowLabWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		DAA2A4D0F036F3FB43037E5B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.FlowLabTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FlowLab.app/FlowLab";
+			};
+			name = Debug;
+		};
+		E24460369E947E91E1243881 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = FlowLabWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.FlowLab.watchkitapp;
+				PRODUCT_NAME = FlowLabWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		EF7E7572A48E5240016B4569 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.CameraMCPUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = FlowLab;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		13D2F00B7FB74FD490A55079 /* Build configuration list for PBXNativeTarget "FlowLabTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DAA2A4D0F036F3FB43037E5B /* Debug */,
+				53E01CC703CBD0387117C790 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		28CBD3D336928FA295DAF5BF /* Build configuration list for PBXNativeTarget "CameraMCPUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EF7E7572A48E5240016B4569 /* Debug */,
+				3FE4AE426AB199B6E5B9B401 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		85987434ADB1C18A80FFD7C5 /* Build configuration list for PBXNativeTarget "FlowLabWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D182AD0F71C57C082A1C2D69 /* Debug */,
+				E24460369E947E91E1243881 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9775411E6C1D334E95638156 /* Build configuration list for PBXProject "FlowLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A3B967BDDD920A0B28BB9BA /* Debug */,
+				5EDD2CB5B61839698AEABCFC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D140C254B3560B8800B609DB /* Build configuration list for PBXNativeTarget "FlowLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				75F51F08AE35ABF54A4FE7DE /* Debug */,
+				53979E721826E99F06D79720 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		77DC352FABD8C8A8557DCAE8 /* XCLocalSwiftPackageReference "Packages/CameraMCPKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CameraMCPKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		2ADC044888C376970E5D9C19 /* XCRemoteSwiftPackageReference "CameraKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/utkinnyc/CameraKit.git";
+			requirement = {
+				kind = revision;
+				revision = 516c69462017c4176121c93033dc042dc6bd4bd1;
+			};
+		};
+		F00BEF324CE2C8E731CA8591 /* XCRemoteSwiftPackageReference "WebRTC" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stasel/WebRTC.git";
+			requirement = {
+				kind = exactVersion;
+				version = 159.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		058A04E1C16C5EDB635B612F /* CameraHub */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CameraHub;
+		};
+		29554D8D26A3855CD6CFAB6B /* DemoLight */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DemoLight;
+		};
+		412D810E922F818765686152 /* DeviceContracts */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DeviceContracts;
+		};
+		5E383C9BD0F6B71603D1FFB8 /* WebRTC */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F00BEF324CE2C8E731CA8591 /* XCRemoteSwiftPackageReference "WebRTC" */;
+			productName = WebRTC;
+		};
+		743210FCE19E171843C7DA99 /* CameraKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2ADC044888C376970E5D9C19 /* XCRemoteSwiftPackageReference "CameraKit" */;
+			productName = CameraKit;
+		};
+		981D9E6631C73C91D2DD0C2C /* DeviceContracts */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DeviceContracts;
+		};
+		E403FA817222A203DA7771AC /* CameraKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2ADC044888C376970E5D9C19 /* XCRemoteSwiftPackageReference "CameraKit" */;
+			productName = CameraKit;
+		};
+		F61680D0E27AC3C2E91F6E63 /* CameraHub */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CameraHub;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 8598AC1F7B40F71FAD5091B2 /* Project object */;
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CameraMCP full stack</title>
+<style>
+/* Every layer from the hardware up to the ways people and agents reach it. Columns are
+   routes: whatever sits in a column is on that route. Green = straight to the camera engine,
+   blue = local through the Device Manager, violet = remote through CameraHub. */
+:root{
+  --fg:var(--foreground,#132d41); --sub:var(--muted-foreground,#435c70); --line:var(--border,#ccd9e0);
+  --paper:var(--background,#fff); --soft:color-mix(in srgb,var(--fg) 4%,var(--paper));
+  --green:#0f7a66; --blue:#1d64b0; --violet:#7048c8; --amber:#b45309; --grey:#5b6b7a;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--green:#3fcfae;--blue:#7fb0ff;--violet:#b9a0ff;--amber:#f2b35b;--grey:#9aa8b6}}
+:root[data-theme=dark]{--green:#3fcfae;--blue:#7fb0ff;--violet:#b9a0ff;--amber:#f2b35b;--grey:#9aa8b6}
+body{margin:0;color:var(--fg);font:12px/1.3 var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif)}
+.stack{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));gap:4px}
+.lab{font:600 9.5px/1.2 var(--font-mono,ui-monospace,Menlo,monospace);letter-spacing:.05em;text-transform:uppercase;color:var(--sub);
+     display:flex;align-items:center}
+.c{border:1px solid var(--line);border-radius:8px;padding:4px 7px;background:var(--soft);min-width:0}
+.c b{font-size:12px;font-weight:650}
+.c span{color:var(--sub);font-size:11.5px}
+.c b+span::before{content:" · "}
+.c .w{display:block;color:var(--sub);font-size:11px}
+.g{border-left:3px solid var(--green)} .bl{border-left:3px solid var(--blue)} .v{border-left:3px solid var(--violet)}
+.dm{background:color-mix(in srgb,var(--green) 9%,var(--paper));border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+.hub{background:color-mix(in srgb,var(--violet) 9%,var(--paper));border-color:color-mix(in srgb,var(--violet) 55%,var(--line))}
+.ven{background:color-mix(in srgb,var(--amber) 9%,var(--paper));border-color:color-mix(in srgb,var(--amber) 50%,var(--line))}
+.os{background:color-mix(in srgb,var(--grey) 9%,var(--paper))}
+.pass{display:flex;align-items:center;justify-content:center;font-weight:650;font-size:11px;border-radius:8px;
+      border:1px dashed color-mix(in srgb,currentColor 50%,var(--line))}
+.pg{color:var(--green)} .pb{color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}
+.chips em{font-style:normal;font-size:10.5px;padding:0 5px;border-radius:4px;border:1px solid var(--line);background:var(--paper)}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;color:var(--sub);font-size:11px}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px}
+</style>
+</head>
+<body>
+<div class="stack">
+
+<div class="lab">Who</div>
+<div class="c g"><b>Camera screen</b><span>shutter, pinch, Pro controls</span><span class="w">same app: a function call</span></div>
+<div class="c bl"><b>Phone · wrist · handle</b><span>gimbal panel, Watch, gimbal buttons</span><span class="w">in-app · WatchConnectivity · Bluetooth LE</span></div>
+<div class="c v"><b>Browsers</b><span>Lab, 3D twin, Studio</span><span class="w">Wi-Fi/Tailscale + key · WebRTC (QR, signal server)</span></div>
+<div class="c v"><b>AI agents</b><span>Claude Code, claude.ai</span><span class="w">Wi-Fi + key · relay :443 + OAuth (TLS ends on phone)</span></div>
+
+<div class="lab">App edge</div>
+<div class="c"><b>SwiftUI views</b><span>CameraScreen, ProControls</span></div>
+<div class="c"><b>HubClient · WatchBridge</b><span>link → gimbal driver</span></div>
+<div class="c"><b>HubServer :8360</b><span>BrowserLink + DirectPeer</span></div>
+<div class="c"><b>HubServer /mcp</b><span>RelayLink, RelayIdentity, HubOAuth</span></div>
+
+<div class="lab">Remote door</div>
+<div class="pass pg">direct ↓</div>
+<div class="pass pb">local ↓</div>
+<div class="c hub s2"><b>CameraHub · package</b><span>grant (key = admin; OAuth, QR browser = control) · access checked on every action · old Lab messages translated · MCP: 18 tools, events, rules, jobs</span></div>
+
+<div class="lab">One path</div>
+<div class="pass pg">direct ↓</div>
+<div class="c dm s3"><b>Device Manager</b><span>directory · motion lease (your stick &gt; your tap &gt; agent &gt; rule) · rules · camera-button fast lane</span><span class="w">speaks DeviceContracts (package): HubDevice, ControlSpec, Accessory, GimbalControl, DeviceEvent, Rule; no vendor names</span></div>
+
+<div class="lab">Our devices</div>
+<div class="c dm"><b>Camera engine</b><span>CameraController, FrameTap, CameraAudio, CameraDevice</span></div>
+<div class="c dm"><b>Phone sensors</b><span>SensorController, HeightMeasurement, FloorProbe</span></div>
+<div class="c ven"><b>Gimbal · package</b><span>driver, protocol, link, simulator</span></div>
+<div class="c"><b>App support</b><span>AppModel, Connectors (only vendor name), AddOns, BackgroundKeepAlive</span></div>
+
+<div class="lab">iOS frameworks</div>
+<div class="c os"><b>Capture</b><div class="chips"><em>AVFoundation</em><em>AVAudioSession</em><em>CoreVideo</em><em>CoreImage</em><em>ImageIO</em><em>Photos</em><em>UTType</em></div></div>
+<div class="c os"><b>Sensors &amp; radio</b><div class="chips"><em>CoreMotion</em><em>ARKit (LiDAR)</em><em>CoreBluetooth</em><em>simd</em></div></div>
+<div class="c os"><b>Network &amp; security</b><div class="chips"><em>Network (NWListener, TLS, Bonjour)</em><em>URLSession WS</em><em>Security</em><em>CryptoKit</em><em>WebRTC (3rd party)</em></div></div>
+<div class="c os"><b>UI &amp; system</b><div class="chips"><em>SwiftUI</em><em>UIKit</em><em>Observation</em><em>WatchConnectivity</em><em>WatchKit</em><em>Foundation</em></div></div>
+
+<div class="lab">iOS core · hardware</div>
+<div class="c os s2"><b>Darwin / XNU kernel + system services</b><span>BSD sockets (getifaddrs), drivers, sandbox, keychain service, camera/audio/Bluetooth daemons, background modes audio + bluetooth-central</span></div>
+<div class="c s2"><b>iPhone 17 Pro + attached</b><div class="chips"><em>4 cameras</em><em>mics</em><em>LiDAR</em><em>motion sensors</em><em>Bluetooth</em><em>Wi-Fi</em><em>battery, thermal</em><em>Gimbal</em><em>Apple Watch</em></div></div>
+
+</div>
+<div class="legend">
+  <span><i style="background:var(--green)"></i>straight to the camera engine (latency)</span>
+  <span><i style="background:var(--blue)"></i>local, through the Device Manager</span>
+  <span><i style="background:var(--violet)"></i>remote, through CameraHub</span>
+  <span><i style="background:var(--amber)"></i>vendor code, own package</span>
+  <span>Also: the phone can join a Mac's Python Lab instead (HubClient); the Mac then holds the gimbal.</span>
+</div>
+</body>
+</html>

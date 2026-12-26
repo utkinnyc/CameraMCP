@@ -1,0 +1,147 @@
+# CameraMCP — camera app and connection hub (gimbal, browsers, AI agents).
+# Regenerate the Xcode project after editing this file:  cd ios && xcodegen
+name: FlowLab
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "18.0"
+    watchOS: "11.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "10"
+packages:
+  CameraKit:
+    url: https://github.com/utkinnyc/CameraKit.git
+    revision: 516c69462017c4176121c93033dc042dc6bd4bd1
+  WebRTC:
+    url: https://github.com/stasel/WebRTC.git
+    exactVersion: 159.0.0
+  # The device layer: DeviceContracts plus one target per connector (Packages/CameraMCPKit).
+  CameraMCPKit:
+    path: Packages/CameraMCPKit
+targets:
+  FlowLab:
+    type: application
+    platform: iOS
+    sources:
+      - FlowLab
+    dependencies:
+      - package: CameraKit
+      - package: WebRTC
+      - package: CameraMCPKit
+        product: DeviceContracts
+      - package: CameraMCPKit
+        product: CameraHub
+      - target: FlowLabWatch   # embedded under FlowLab.app/Watch, installs with the iPhone app
+    scheme:
+      testTargets:
+        - FlowLabTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.FlowLab
+        PRODUCT_NAME: FlowLab
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_PREVIEWS: YES
+    info:
+      path: FlowLab/Info.plist
+      properties:
+        CFBundleDisplayName: CameraMCP
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIBackgroundModes:
+          - audio
+          - bluetooth-central
+        NSCameraUsageDescription: CameraMCP is a camera you, your browser and your AI agents can use, and it scans pairing QR codes.
+        NSMicrophoneUsageDescription: Records sound with your videos.
+        NSPhotoLibraryAddUsageDescription: Saves the photos and videos you take to your library.
+        NSLocalNetworkUsageDescription: Lets your Mac, other devices and AI agents on your network connect to the hub in this app, and lets this app join a Lab running on a Mac.
+        NSBluetoothAlwaysUsageDescription: Connects to your gimbal so the app, and devices you connect to it, can control it.
+        NSBonjourServices:
+          - _flowlab._tcp
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        ITSAppUsesNonExemptEncryption: false
+
+  # Tests that run inside the app on a Simulator. The relay test needs the dev relay:
+  # tools/relay_test.sh starts it and runs these.
+  FlowLabTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - FlowLabTests
+    dependencies:
+      - target: FlowLab
+      - package: CameraKit
+      - package: CameraMCPKit
+        product: DeviceContracts
+      - package: CameraMCPKit
+        product: CameraHub
+      - package: CameraMCPKit
+        product: DemoLight   # test-only connector: proves a new accessory needs no app edits
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.FlowLabTests
+        GENERATE_INFOPLIST_FILE: YES
+
+  # Apple Watch remote. Talks only to the iPhone app (WatchConnectivity), which puts it on the
+  # hub: watchOS doesn't allow WebSockets for a normal app. See FlowLab/Watch/WatchBridge.swift.
+  FlowLabWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - FlowLabWatch
+      - FlowLab/UI/Theme.swift
+      - FlowLab/Watch/WatchWire.swift   # the messages, shared with the phone's WatchBridge
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.FlowLab.watchkitapp
+        PRODUCT_NAME: FlowLabWatch
+        TARGETED_DEVICE_FAMILY: "4"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SKIP_INSTALL: YES
+        ENABLE_PREVIEWS: YES
+    info:
+      path: FlowLabWatch/Info.plist
+      properties:
+        CFBundleDisplayName: CameraMCP
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.example.FlowLab
+        WKRunsIndependentlyOfCompanionApp: false
+
+  CameraMCPUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [CameraMCPUITests]
+    dependencies:
+      - target: FlowLab
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.CameraMCPUITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: FlowLab
+        TARGETED_DEVICE_FAMILY: "1"
+
+# Keep hands-on camera tests separate from the unit test suite.
+schemes:
+  CameraMCPUI:
+    build:
+      targets:
+        FlowLab: all
+    test:
+      targets:
+        - CameraMCPUITests

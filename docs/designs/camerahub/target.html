@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CameraMCP target design</title>
+<style>
+/* The agreed target (2026-12-13): two sign-ins (QR for people, OAuth for apps), no shared key,
+   the website hosted on the server, the phone serving MCP, an HTTP API, a live WebSocket and
+   WebRTC. Columns are callers; read each column top to bottom. */
+:root{
+  --fg:var(--foreground,#132d41); --sub:var(--muted-foreground,#435c70); --line:var(--border,#ccd9e0);
+  --paper:var(--background,#fff); --soft:color-mix(in srgb,var(--fg) 4%,var(--paper));
+  --green:#0f7a66; --blue:#1d64b0; --violet:#7048c8; --amber:#b45309; --red:#b42318;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--green:#3fcfae;--blue:#7fb0ff;--violet:#b9a0ff;--amber:#f2b35b;--red:#ff8a80}}
+:root[data-theme=dark]{--green:#3fcfae;--blue:#7fb0ff;--violet:#b9a0ff;--amber:#f2b35b;--red:#ff8a80}
+body{margin:0;color:var(--fg);font:12px/1.3 var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif)}
+.grid{display:grid;grid-template-columns:70px repeat(4,minmax(0,1fr));gap:4px}
+.lab{font:600 9.5px/1.2 var(--font-mono,ui-monospace,Menlo,monospace);letter-spacing:.05em;text-transform:uppercase;color:var(--sub);display:flex;align-items:center}
+.c{border:1px solid var(--line);border-radius:8px;padding:5px 7px;background:var(--soft);min-width:0}
+.c b{font-size:12px;font-weight:650}
+.c span{display:block;color:var(--sub);font-size:11.5px}
+.qr{border-left:3px solid var(--green)} .oa{border-left:3px solid var(--violet)} .tk{border-left:3px solid var(--amber)}
+.server{background:color-mix(in srgb,var(--blue) 8%,var(--paper));border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.hub{background:color-mix(in srgb,var(--violet) 9%,var(--paper));border-color:color-mix(in srgb,var(--violet) 55%,var(--line))}
+.dm{background:color-mix(in srgb,var(--green) 9%,var(--paper));border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+.later{border-style:dashed;opacity:.85}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}
+.chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.chips em{font-style:normal;font-size:10.5px;padding:0 5px;border-radius:4px;border:1px solid var(--line);background:var(--paper)}
+.gone em{text-decoration:line-through;color:var(--sub)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;color:var(--sub);font-size:11px}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px}
+</style>
+</head>
+<body>
+<div class="grid">
+
+<div class="lab">Who</div>
+<div class="c qr"><b>People</b><span>on the CameraMCP website, any computer</span></div>
+<div class="c oa"><b>claude.ai · ChatGPT</b><span>custom connectors</span></div>
+<div class="c oa"><b>Claude Code</b><span>on a computer</span></div>
+<div class="c tk later"><b>Other apps · scripts</b><span>someone's web app, device_check.py (later)</span></div>
+
+<div class="lab">Signs in</div>
+<div class="c qr"><b>QR scan</b><span>site shows a code → phone scans → Allow</span></div>
+<div class="c oa"><b>OAuth</b><span>Allow on the phone + 4-digit code</span></div>
+<div class="c oa"><b>OAuth</b><span>same, once</span></div>
+<div class="c tk later"><b>OAuth or named token</b><span>token made in the app</span></div>
+
+<div class="lab">On the server</div>
+<div class="c server"><b>Website + signal server</b><span>serves the page; puts browser and phone in touch</span></div>
+<div class="c server s3"><b>Relay :443</b><span>passes encrypted bytes to the phone; can't read them (TLS ends on the phone)</span></div>
+
+<div class="lab">Reaches the phone</div>
+<div class="c qr"><b>WebRTC, direct</b><span>video + commands, phone ↔ browser</span></div>
+<div class="c oa"><b>HTTPS via relay</b><span>MCP</span></div>
+<div class="c oa"><b>HTTPS via relay · or Wi-Fi</b><span>MCP</span></div>
+<div class="c tk later"><b>HTTPS via relay</b><span>HTTP API, live WebSocket</span></div>
+
+<div class="lab">HubServer (app)</div>
+<div class="c s4"><b>One listener: decides who it is, nothing else</b>
+  <div class="chips"><em>/mcp: MCP</em><em>/api/v1: HTTP API</em><em>/api/v1/live: WebSocket (state, events, stick)</em><em>WebRTC link (video + data)</em><em>OAuth sign-in endpoints</em><em>QR pairing</em><em>limits, timeouts, access log</em></div></div>
+
+<div class="lab">CameraHub (package)</div>
+<div class="c hub s4"><b>One list of grants · access checked on every action</b>
+  <span>each QR browser, OAuth app and token: its own access level (read · control · admin only if you tick it), listed under "Connected", removable · MCP tools · HTTP routes · live events · rules · jobs</span></div>
+
+<div class="lab">Device Manager</div>
+<div class="c dm s4"><b>One path for every controller</b><span>directory · motion lease · rules · camera fast lane → camera, phone sensors, Gimbal, next connectors</span></div>
+
+<div class="lab">Gone</div>
+<div class="c s4 gone"><div class="chips"><em>the shared key (?k=)</em><em>pages served by the phone</em><em>Lab protocol over /ws</em><em>Lab tab, findings, raw commands for remotes</em><em>old MCP tool names (after one release)</em></div></div>
+
+</div>
+<div class="legend">
+  <span><i style="background:var(--green)"></i>QR: people</span>
+  <span><i style="background:var(--violet)"></i>OAuth: AI apps</span>
+  <span><i style="background:var(--amber)"></i>later: other apps, scripts</span>
+  <span>Inside the phone (screens, Watch) nothing changes: straight to the Device Manager.</span>
+</div>
+</body>
+</html>

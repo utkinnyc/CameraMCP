@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CameraMCP · Proposed device architecture</title>
+<style>
+:root{--background:#fff;--foreground:#182b40;--border:#ccd7df;--chart-2:#008977;--chart-4:#8758c6}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--foreground)}
+figure{max-width:880px;margin-inline:auto!important;padding:16px}
+@media(prefers-color-scheme:dark){:root{--background:#10161c;--foreground:#edf3fa;--border:#43515b;--chart-2:#35d9bb;--chart-4:#ba91ff}body{background:var(--background)}}
+@media print{nav{display:none!important}.dim{opacity:1!important}figcaption{display:none}figure{max-width:680px}}
+
+body{margin:0;line-height:1.45}
+figure{margin:0}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+button{font:inherit;font-size:13px;font-weight:500;cursor:pointer;padding:6px 14px;border:1px solid var(--border);border-radius:30px;background:transparent;color:var(--foreground)}
+button[aria-pressed=true]{color:var(--background);background:var(--foreground);border-color:var(--foreground)}
+figure svg{display:block;width:100%;height:auto;--paper:var(--background);--fg:var(--foreground);--sub:color-mix(in srgb,var(--foreground) 77%,var(--background));--line:color-mix(in srgb,var(--foreground) 55%,var(--background));--edge:color-mix(in srgb,var(--foreground) 22%,var(--background));--soft:color-mix(in srgb,var(--foreground) 4%,var(--background));--device:color-mix(in srgb,var(--chart-2) 9%,var(--background));--teal:color-mix(in srgb,var(--chart-2) 64%,var(--foreground));--mint:color-mix(in srgb,var(--chart-2) 56%,var(--background));--violet:color-mix(in srgb,var(--chart-4) 63%,var(--foreground));--multi:color-mix(in srgb,var(--chart-4) 9%,var(--background));--lilac:color-mix(in srgb,var(--chart-4) 47%,var(--background))}
+#canvas{fill:transparent}
+g[id]{transition:opacity .15s}
+.dim{opacity:.2}
+figcaption{font-size:14px;line-height:1.5;margin-top:10px;min-height:3em;padding-top:12px;border-top:1px solid var(--border)}
+.compact{display:none}
+@media(max-width:580px){figure svg text, .source{display:none}figure svg .compact{display:block;font-size:29px}figure svg .compact.secondary{font-size:26px}figure svg .wire{stroke-width:2.5}button{padding:5px 9px;font-size:12px}nav{gap:4px}}
+</style></head><body><figure>
+<nav aria-label="Trace a command"><button aria-pressed="true">Overview</button><button aria-pressed="false">Take photo</button><button aria-pressed="false">Joystick</button><button aria-pressed="false">Measure height</button></nav>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="746" viewBox="0 0 800 746" role="img" aria-labelledby="title desc">
+  <title id="title">CameraMCP · Proposed device architecture</title>
+  <desc id="desc">Local controls use typed adapters. Remote controls go through the hub. Each controller owns its own device rules. A coordinator handles multi-device actions such as height measurement. State and video travel independently.</desc>
+  <style>
+    svg {
+      --fg: #182b40; --sub: #475d71; --line: #627689; --edge: #ccd7df;
+      --paper: #ffffff; --soft: #f5f8fb; --device: #e8f7f3; --teal: #006e60;
+      --mint: #76baa9; --multi: #f3efff; --violet: #6941ac; --lilac: #b9a3e0;
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; text-anchor: middle; fill: var(--fg); font-size: 17px; font-weight: 600 }
+    .secondary { fill: var(--sub); font-size: 15px; font-weight: 400 }
+    .primary { font-size: 19px; font-weight: 650 }
+    .left { text-anchor: start }
+    .panel { fill: var(--soft); stroke: var(--edge); stroke-width: 1.2 }
+    .device { fill: var(--device); stroke: var(--mint); stroke-width: 1.3 }
+    .workflow { fill: var(--multi); stroke: var(--lilac); stroke-width: 1.3 }
+    .teal { fill: var(--teal) }
+    .purple { fill: var(--violet) }
+    .wire { stroke: var(--line); stroke-width: 1.8; fill: none; stroke-linejoin: round }
+    .down { marker-end: url(#arrow) }
+    .icon { fill: none; stroke: currentColor; color: var(--teal); stroke-width: 1.85; stroke-linejoin: round; stroke-linecap: round }
+    .source { color: var(--sub) }
+    .dot { fill: var(--line) }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6.4" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 6 4 1 7" fill="none" stroke="var(--line)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="800" height="746" fill="var(--paper)" id="canvas"/>
+  <!-- Inputs and protocol translation -->
+  <g id="local">
+    <g class="icon source" transform="translate(17 8)">
+      <rect x="2" y="0" width="14" height="23" rx="3"/><path d="M7 19h4"/>
+    </g>
+    <text class="left" x="44" y="26">iPhone</text>
+    <g class="icon source" transform="translate(127 8)">
+      <rect x="1" y="4" width="16" height="16" rx="5"/><path d="M5 4V0h8v4m0 16v4H5v-4m14-11v4"/>
+    </g>
+    <text class="left" x="155" y="26">Watch</text>
+    <g class="icon source" transform="translate(234 8)">
+      <rect x="1" y="1" width="16" height="22" rx="6"/><circle cx="9" cy="8" r="3.5"/><path d="M7 17h4"/>
+    </g>
+    <text class="left" x="262" y="26">Gimbal buttons</text>
+    <path class="wire down" d="M192 41V64"/>
+    <rect class="panel" x="2" y="68" width="380" height="78" rx="14"/>
+    <text class="primary" x="192" y="100">Local adapters</text>
+    <text class="secondary" x="192" y="124">Map gestures and buttons to typed actions</text>
+    <path class="wire" d="M192 146v19q0 10 10 10h198"/>
+    <text x="192" y="28" class="compact">Phone · Watch · Buttons</text><text x="192" y="101" class="compact">Local adapters</text><text x="192" y="132" class="compact secondary">Typed actions</text>
+  </g>
+  <g id="remote">
+    <g class="icon source" transform="translate(461 10)">
+      <rect x="0" y="0" width="24" height="19" rx="3"/><path d="M1 5h22M5 2.5h1"/>
+    </g>
+    <text class="left" x="496" y="26">Web browser</text>
+    <g class="icon source" transform="translate(637 8)">
+      <path d="M6 4 0 12l6 8M18 4l6 8-6 8M14 2l-4 20"/>
+    </g>
+    <text class="left" x="671" y="26">MCP agent</text>
+    <path class="wire down" d="M608 41V64"/>
+    <rect class="panel" x="418" y="68" width="380" height="78" rx="14"/>
+    <text class="primary" x="608" y="100">LabHub + remote adapters</text>
+    <text class="secondary" x="608" y="124">Check access, decode, route and log requests</text>
+    <path class="wire" d="M608 146v19q0 10-10 10H400"/>
+    <text x="608" y="28" class="compact">Browser · AI agent</text><text x="608" y="101" class="compact">LabHub</text><text x="608" y="132" class="compact secondary">Access and routing</text>
+  </g>
+  <circle class="dot" cx="400" cy="175" r="4"/>
+  <path class="wire" d="M400 175v21"/>
+  <!-- Independent routes for individual actions and coordinated work -->
+  <g id="direct">
+    <path class="wire" d="M400 196H201q-9 0-9 9v109q0 9 9 9h199"/>
+    <path class="wire down" d="M192 206v16"/>
+    <rect x="16" y="224" width="352" height="70" rx="12" fill="var(--paper)"/>
+    <text x="192" y="251">Direct device calls</text>
+    <text class="secondary" x="192" y="275">Take a photo, steer or read tilt</text>
+    <text x="192" y="252" class="compact">Direct calls</text><text x="192" y="285" class="compact secondary">One device</text>
+  </g>
+  <g id="workflow">
+    <path class="wire down" d="M400 196h199q9 0 9 9v9"/>
+    <rect class="workflow" x="418" y="218" width="380" height="82" rx="14"/>
+    <text class="purple" x="608" y="250">Workflow coordinator</text>
+    <text class="secondary" x="608" y="275">Reserve devices for tasks like height scans</text>
+    <path class="wire" d="M608 300v14q0 9-9 9H400"/>
+    <text x="608" y="252" class="compact">Coordinator</text><text x="608" y="285" class="compact secondary">Multiple devices</text>
+  </g>
+  <circle class="dot" cx="400" cy="196" r="3.5"/>
+  <circle class="dot" cx="400" cy="323" r="3.5"/>
+  <path class="wire" d="M400 323v18"/>
+  <!-- Controllers and their hardware -->
+  <g id="camera">
+    <path class="wire down" d="M400 341H137q-9 0-9 9v13"/>
+    <rect class="device" x="2" y="367" width="252" height="138" rx="14"/>
+    <g class="icon" transform="translate(111 384)">
+      <path d="M4 6h6l3-5h9l3 5h6q3 0 3 3v14q0 3-3 3H4q-3 0-3-3V9q0-3 3-3Z"/>
+      <circle cx="17.5" cy="15.5" r="6.5"/><path d="M28 10h1"/>
+    </g>
+    <text class="primary teal" x="128" y="438">CameraController</text>
+    <text class="secondary" x="128" y="464">Exposure, focus, zoom</text>
+    <text class="secondary" x="128" y="485">Capture and recording</text>
+    <path class="wire down" d="M128 505v28"/>
+    <rect class="panel" x="2" y="537" width="252" height="74" rx="12"/>
+    <text x="128" y="567">AVFoundation · Photos</text>
+    <text class="secondary" x="128" y="590">iPhone camera</text>
+    <text x="128" y="447" class="compact teal">Camera</text><text x="128" y="483" class="compact secondary">Capture</text><text x="128" y="568" class="compact">iPhone</text><text x="128" y="598" class="compact secondary">AVFoundation</text>
+  </g>
+  <g id="gimbal">
+    <path class="wire down" d="M400 341v22"/>
+    <rect class="device" x="274" y="367" width="252" height="138" rx="14"/>
+    <g class="icon" transform="translate(384 382)">
+      <rect x="2" y="2" width="26" height="13" rx="3"/><path d="M6 6h2M15 15v3m-4 4h8v9h-8zM28 9h4v11a2 2 0 0 1-2 2H19"/>
+      <circle cx="15" cy="20" r="3"/>
+    </g>
+    <text class="primary teal" x="400" y="438">GimbalController</text>
+    <text class="secondary" x="400" y="464">Motion ownership</text>
+    <text class="secondary" x="400" y="485">Manual takeover and stop</text>
+    <path class="wire down" d="M400 505v28"/>
+    <rect class="panel" x="274" y="537" width="252" height="74" rx="12"/>
+    <text x="400" y="567">Gimbal · Bluetooth</text>
+    <text class="secondary" x="400" y="590">Optional · iPhone or Mac</text>
+    <text x="400" y="447" class="compact teal">Gimbal</text><text x="400" y="483" class="compact secondary">Motion</text><text x="400" y="568" class="compact">Gimbal</text><text x="400" y="598" class="compact secondary">Bluetooth</text>
+  </g>
+  <g id="sensors">
+    <path class="wire down" d="M400 341h263q9 0 9 9v13"/>
+    <rect class="device" x="546" y="367" width="252" height="138" rx="14"/>
+    <g class="icon" transform="translate(655 383)">
+      <circle cx="17" cy="15" r="14"/><path d="M23 7 20 18 11 23l3-11zM14 12l6 6"/>
+    </g>
+    <text class="primary teal" x="672" y="438">SensorController</text>
+    <text class="secondary" x="672" y="464">Motion and orientation</text>
+    <text class="secondary" x="672" y="485">Depth readings</text>
+    <path class="wire down" d="M672 505v28"/>
+    <rect class="panel" x="546" y="537" width="252" height="74" rx="12"/>
+    <text x="672" y="567">Core Motion · ARKit</text>
+    <text class="secondary" x="672" y="590">iPhone sensors · LiDAR</text>
+    <text x="672" y="447" class="compact teal">Sensors</text><text x="672" y="483" class="compact secondary">Tilt and depth</text><text x="672" y="568" class="compact">iPhone</text><text x="672" y="598" class="compact secondary">Sensors</text>
+  </g>
+  <circle class="dot" cx="400" cy="341" r="3.5"/>
+  <!-- Data flows are independent of command dispatch -->
+  <path d="M2 637H798" fill="none" stroke="var(--edge)"/>
+  <g id="state">
+    <text class="left teal" x="4" y="675">State &amp; results</text>
+    <text class="left secondary" x="184" y="675">Controllers</text>
+    <path class="wire down" d="M286 670h47"/>
+    <text class="left secondary" x="355" y="675">Local observers and authorized hub clients</text>
+    <text x="2" y="675" class="compact teal left">Results</text><text x="357" y="675" class="compact secondary left">Local and remote clients</text>
+  </g>
+  <g id="video">
+    <text class="left purple" x="4" y="720">Live preview</text>
+    <text class="left secondary" x="184" y="720">FrameTap</text>
+    <path class="wire down" d="M286 715h47"/>
+    <text class="left secondary" x="355" y="720">Watch, browser and agent snapshots</text>
+    <text x="2" y="725" class="compact teal left">Frames</text><text x="357" y="725" class="compact secondary left">Watch, browser, agents</text>
+  </g>
+</svg></div>
+<figcaption aria-live="polite">The phone always owns its camera. The device connected to the gimbal over Bluetooth decides who can move it.</figcaption></figure>
+<script>
+const buttons=[...document.querySelectorAll('button')],caption=document.querySelector('figcaption');
+const paths=[
+['',caption.textContent],
+['remote direct camera state','An MCP agent requests a photo. The camera reports whether capture succeeded and whether Photos saved the file.'],
+['local direct gimbal state','The Watch sends joystick updates. Manual input cancels automated movement. If updates stop, the gimbal stops after 400 ms.'],
+['remote workflow camera gimbal sensors state','The coordinator reserves the camera, tilts the gimbal if connected, reads LiDAR and restores the session if still needed. An active recording blocks the scan.']
+];
+buttons.forEach((button,i)=>button.onclick=()=>{
+const [route,note]=paths[i];
+buttons.forEach(b=>b.setAttribute('aria-pressed',b===button));
+document.querySelectorAll('svg > g[id]').forEach(g=>g.classList.toggle('dim',Boolean(route)&&!route.split(' ').includes(g.id)));
+caption.textContent=note;
+});
+</script></body></html>

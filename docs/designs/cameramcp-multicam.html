@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CameraMCP · Proposed multi-camera architecture</title>
+<style>
+/* Standalone palette. The inline version inherits the reader's theme. */
+:root {
+  --background:#ffffff; --foreground:#162d40; --border:#d6dfe6;
+  --chart-1:#2563ca; --chart-2:#00836f; --chart-4:#8053bc; --chart-5:#b46606;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; --radius:13px;
+}
+body {font-family:var(--font-sans); background:var(--background); color:var(--foreground)}
+main {max-width:900px; margin:26px auto; padding:0 20px}
+header {display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:24px}
+h1 {font-size:22px; font-weight:650; letter-spacing:-.6px; margin:0}
+@media (prefers-color-scheme:dark) {
+  :root {--background:#10151d; --foreground:#e7effa; --border:#353e49; --chart-1:#77abff; --chart-2:#3ac6ac; --chart-4:#b394ed; --chart-5:#f1aa4d}
+}
+/* Shared diagram styles */
+* {box-sizing:border-box}
+:root {
+  --ink:var(--foreground); --bg:var(--background);
+  --sub:color-mix(in srgb,var(--ink) 72%,var(--bg));
+  --soft:color-mix(in srgb,var(--ink) 3.3%,var(--bg));
+  --edge:color-mix(in srgb,var(--ink) 19%,var(--bg));
+  --line:color-mix(in srgb,var(--ink) 51%,var(--bg));
+  --sea:var(--chart-2); --iris:var(--chart-4); --gold:var(--chart-5);
+}
+body {margin:0; font-size:14px; line-height:1.42; font-variant-numeric:tabular-nums}
+button,select {font:inherit; color:inherit; cursor:pointer; border:0; background:none; padding:0}
+button:focus-visible,select:focus-visible,input:focus-visible {outline:2px solid var(--sea);outline-offset:3px}
+button:hover {color:var(--ink)}
+svg {display:block}
+.ico {width:21px; height:21px; flex:none; stroke:currentColor; fill:none; stroke-linejoin:round; stroke-linecap:round; stroke-width:1.7}
+.row,.tools,.toggle,.source,.lead,.badge,.foot,.key,.chip {display:flex; align-items:center; gap:8px}
+.row {justify-content:space-between}
+.tools {flex-wrap:wrap; justify-content:space-between; gap:12px; margin-bottom:19px}
+.nav {display:flex; gap:18px; border-bottom:1px solid var(--edge)}
+.nav button {font-size:14px; font-weight:600; color:var(--sub); padding:6px 0 9px; margin-bottom:-1px; border-bottom:2px solid transparent}
+.nav button[aria-pressed=true] {color:var(--ink); border-color:var(--ink)}
+.toggle {font-size:12px; color:var(--sub); font-weight:500}
+.steps {display:flex; padding:3px; border:1px solid var(--edge); border-radius:12px}
+.steps button {min-width:32px; padding:3px 9px; border-radius:8px; font-weight:600}
+.steps button[aria-pressed=true] {background:var(--ink); color:var(--bg)}
+[hidden] {display:none!important}
+.small,small {font-size:12.5px; color:var(--sub); font-weight:400; line-height:1.45}
+b,strong {font-weight:650}
+.lead {justify-content:center; font-size:15px; font-weight:650}
+.ink {color:color-mix(in srgb,var(--tone) 65%,var(--ink))}
+.tinted {background:color-mix(in srgb,var(--tone) 8%,var(--bg)); border:1px solid color-mix(in srgb,var(--tone) 50%,var(--bg)); border-radius:var(--radius); padding:16px}
+.pair,.nodes,.directJobs,.choices {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.source {justify-content:center; font-weight:580; font-size:14px}
+.source .ico {color:var(--sub)}
+.source small {display:block}
+.pipes {width:100%; height:36px; color:var(--line)}
+.pipes path {vector-effect:non-scaling-stroke; stroke:currentColor; fill:none; stroke-width:1.45; stroke-linejoin:round; stroke-linecap:round}
+.director {--tone:var(--iris); text-align:center}
+.chip {font-size:11px; font-weight:600; letter-spacing:.15px; border:1px solid color-mix(in srgb,var(--tone) 40%,var(--bg)); border-radius:20px; padding:2px 9px}
+.directJobs {grid-template-columns:repeat(3,1fr);gap:0; margin-top:14px}
+.directJobs div {padding:0 8px; font-size:13px; font-weight:610}
+.directJobs div+div {border-left:1px solid color-mix(in srgb,var(--iris) 24%,var(--bg))}
+small {display:block; margin-top:2px}
+.nodes {grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:12px}
+.node {--tone:var(--sea); padding:16px; text-align:center}
+.node .lead {font-size:14px}
+.route {display:flex; justify-content:center; align-items:center; gap:5px; color:var(--sub); font-size:12px; margin:0 0 7px}
+.route .ico {width:15px;height:15px}
+.slot {margin:11px auto; font-size:15px; font-weight:600}
+.file {border-top:1px solid color-mix(in srgb,var(--sea) 29%,var(--bg)); padding-top:10px; margin-top:10px; font-size:12px; display:flex; align-items:center; justify-content:center; gap:6px}
+.file .ico {width:15px;height:15px}
+.note {margin:14px 0 0; font-size:13px; color:var(--sub); line-height:1.5}
+.note b {color:var(--ink)}
+section+section {margin-top:24px; padding-top:20px; border-top:1px solid var(--edge)}
+.neutral {background:var(--soft); border:1px solid var(--edge); border-radius:var(--radius); padding:16px; text-align:center}
+.stack .pair {gap:14px}
+.center {text-align:center}
+.stack .pipes {height:30px}
+.registry {--tone:var(--iris)}
+.endpoint {--tone:var(--sea)}
+.stack .directJobs {margin:0; gap:9px}
+.stack .directJobs div {padding:16px 6px; border:1px solid var(--edge)}
+.stack .lead {font-size:14px}
+.stack .directJobs small {font-size:12px}
+.check {font-size:12px; display:flex; align-items:center; gap:6px; cursor:pointer}
+input {accent-color:var(--sea)}
+.check input {margin:0;width:15px;height:15px}
+.key {flex-wrap:wrap; font-size:12px; color:var(--sub); gap:8px 16px; margin:0 0 14px}
+.key span {display:flex;align-items:center;gap:6px}
+.key i {display:inline-block;width:12px;height:10px;border-radius:3px; background:var(--tone)}
+.timing {--pad:108px; font-size:12.5px}
+.lane,.scale {display:grid;grid-template-columns:var(--pad) 1fr;align-items:center}
+.scale {margin-bottom:6px;font-size:11.5px;color:var(--sub)}
+.axis {position:relative; height:20px; margin:0 12px 0 0}
+.axis span {position:absolute; transform:translateX(-50%)}
+.axis span:first-child {transform:none}
+.track {position:relative; height:42px; margin-right:12px; background:linear-gradient(to right,var(--edge) 1px,transparent 1px) 0 0/20% 100%; border-right:1px solid var(--edge)}
+.bar {position:absolute; top:9px; height:24px; border-radius:5px; background:var(--tone)}
+.prep {--tone:color-mix(in srgb,var(--iris) 58%,var(--bg))}
+.rec {--tone:var(--sea)}
+.online {--tone:color-mix(in srgb,var(--ink) 27%,var(--bg))}
+.loss,.key .loss {--tone:var(--gold); background:repeating-linear-gradient(125deg,color-mix(in srgb,var(--gold) 22%,var(--bg)) 0 4px,color-mix(in srgb,var(--gold) 43%,var(--bg)) 4px 7px); border:1px dashed var(--gold)}
+.linkrow {margin-top:6px;padding-top:5px;border-top:1px solid var(--edge)}
+.linkrow .bar {top:11px; height:19px}
+.target {position:absolute; top:-1px; bottom:-1px; left:20%; border-left:1.5px dashed var(--ink)}
+.trace {display:flex; gap:14px; justify-content:space-between; margin:12px 0 0; font-size:12px; color:var(--sub)}
+.trace b {display:block; color:var(--ink); margin-bottom:3px}
+.trace div {flex:1}
+.trace div+div {padding-left:14px;border-left:1px solid var(--edge)}
+.metrics {display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin-bottom:20px}
+.metrics label {display:flex; gap:8px; align-items:center; font-size:12px; color:var(--sub)}
+select {border:1px solid var(--edge);border-radius:8px;padding:5px; color:var(--ink);background:var(--bg)}
+.readout {font-size:13px; display:flex; align-items:baseline;gap:9px;margin:8px 0 20px; flex-wrap:wrap}
+.readout b {font-size:23px;letter-spacing:-.7px;line-height:1.15}
+.barchart {display:grid; grid-template-columns:94px 1fr 65px; gap:11px;font-size:12px;align-items:center}
+.barchart .rail {position:relative;background:var(--soft);height:20px;border-radius:5px}
+.barchart i {display:block;height:100%;border-radius:5px;background:var(--sea)}
+.barchart .selected {font-weight:700}
+.barchart i.muted {opacity:.55}
+.barchart span.muted {color:var(--sub)}
+.barchart b {text-align:right}
+.printTitle {display:none}
+#shutter .pick {display:flex; align-items:center; justify-content:center; gap:9px; flex-wrap:wrap; font-size:13px; margin-bottom:18px}
+#shutter .press {display:flex; align-items:center; gap:12px; text-align:left; margin:auto; font-weight:650; color:var(--ink)}
+#shutter .ring {width:44px; height:44px; border:2px solid var(--ink); border-radius:50%; padding:4px; flex-shrink:0}
+#shutter .ring::after {content:''; display:block; width:100%; height:100%; border-radius:50%; background:var(--ink)}
+#shutter .press:active .ring {transform:scale(.9)}
+#shutter .pipes {height:29px}
+#shutter .node {display:flex; flex-direction:column; justify-content:center; gap:5px; min-height:110px; font-size:13px}
+#shutter .idle {background:var(--soft); border-color:var(--edge); color:var(--sub)}
+#shutter .route {margin:0}
+#shutter .proof {min-height:44px; margin-top:14px; text-align:center; color:var(--sub); font-size:13px}
+#shutter .proof b {color:var(--ink)}
+#shutter .note {border-top:1px solid var(--edge); padding-top:12px; margin-top:5px}
+#shutter .shot {animation:shot .5s ease-out}
+@keyframes shot {from {box-shadow:inset 0 0 0 3px var(--sea)} to {box-shadow:inset 0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){#shutter .shot {animation:none}}
+@media(max-width:570px){#shutter .node {font-size:12px} #shutter .pick {font-size:12px}}
+@media(max-width:570px) {
+  .nav {gap:14px}
+  .nav button {font-size:13px}
+  .tools {gap:10px; margin-bottom:15px}
+  .source {font-size:12px;gap:5px}
+  .source .ico {width:17px}
+  small,.source small,.stack .directJobs small {font-size:11px}
+  .lead {font-size:14px;gap:6px}
+  .directJobs div {font-size:11.5px;padding:0 5px}
+  .pair,.nodes,.stack .pair,.stack .directJobs {gap:6px}
+  .node,.stack .tinted,.stack .neutral,.director {padding:12px 5px}
+  .node .lead,.stack .lead {font-size:12px;gap:3px}
+  .node .lead .ico,.stack .lead .ico {display:none}
+  .slot {font-size:13px}
+  .slot small,.file,.route {font-size:11px}
+  .slot small {min-height:32px; text-wrap:balance}
+  h1 {font-size:17px; line-height:1.2}
+  header button {flex:0 0 90px}
+  .node .lead {white-space:nowrap}
+  .file .ico {display:none}
+  .route {gap:3px}
+  .trace {gap:6px;font-size:11px}
+  .trace div+div {padding-left:7px}
+  .timing {--pad:74px; font-size:11.5px}
+  .key {gap:6px 10px;font-size:11px}
+  .stack .directJobs div {font-size:11px;padding:12px 3px}
+  .node .chip {display:none}
+  .chip {font-size:10px;padding:2px 6px}
+  .metrics {gap:7px}
+  .barchart {grid-template-columns:70px 1fr 55px; gap:8px}
+}
+@media print {
+  :root {--background:white;--foreground:#182938;--chart-2:#00836f;--chart-4:#8053bc;--chart-5:#b46606}
+  * {print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  main {margin:0; padding:0}
+  header,.tools,.metrics {display:none}
+  .printTitle {display:block; font-size:20px; margin:0 0 22px}
+  section+section {border:0; padding:0; margin:0}
+  article,article[hidden] {display:block!important; break-before:page; break-inside:avoid}
+  #map {break-before:auto}
+  .printTitle::before {content:"CameraMCP  /  Design proposal"; display:block; font-size:12px; color:var(--sub); margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>CameraMCP · Proposed camera rig</h1><button class="small" onclick="window.print()">Print all five views</button></header>
+<section aria-label="Architecture">
+  <div class="tools">
+    <nav class="nav" aria-label="Architecture views">
+      <button aria-pressed="true" data-pane="map">Rig map</button>
+      <button aria-pressed="false" data-pane="design">Device design</button>
+      <button aria-pressed="false" data-pane="shutter">Gimbal shutter</button>
+    </nav>
+    <div class="toggle">Phones <div class="steps" role="group" aria-label="Number of phones">
+      <button aria-pressed="false" data-count="1">1</button>
+      <button aria-pressed="false" data-count="2">2</button>
+      <button aria-pressed="true" data-count="3">3</button>
+    </div></div>
+  </div>
+  <article id="map">
+    <h2 class="printTitle">01 · Proposed rig map</h2>
+    <div class="pair">
+      <div class="source"><i data-icon="phone"></i><div>Director controls<small>iPhone or Watch</small></div></div>
+      <div class="source"><i data-icon="web"></i><div>Remote controls<small>Browser or MCP via hub</small></div></div>
+    </div>
+    <div data-wire="join"></div>
+    <div class="director tinted">
+      <div class="lead ink"><i data-icon="director"></i>Rig director <span class="chip">iPhone A</span></div>
+      <div class="directJobs">
+        <div>Registry<small>Find devices</small></div>
+        <div>Coordinator<small>Plan group actions</small></div>
+        <div>Router<small>Reach each phone</small></div>
+      </div>
+    </div>
+    <div id="fork"></div>
+    <div class="nodes" id="nodes" aria-live="polite"></div>
+    <p class="note" id="mapNote"></p>
+  </article>
+  <article id="design" class="stack" hidden>
+    <h2 class="printTitle">02 · Extending the rig</h2>
+    <div class="pair">
+      <div class="neutral"><div class="lead"><i data-icon="plug"></i>Add an accessory</div><small>Its host loads a driver and lists supported actions.</small></div>
+      <div class="neutral"><div class="lead"><i data-icon="phone"></i>Pair another phone</div><small>It advertises its camera and attached devices.</small></div>
+    </div>
+    <div data-wire="join"></div>
+    <div class="registry tinted center"><div class="lead ink">Rig registry</div>
+      <small>Stable device ID · owning phone · capabilities · availability</small>
+    </div>
+    <div data-wire="down"></div>
+    <div class="center"><b>Route each action to its owner</b><small>Direct call on this phone or a request to a paired phone</small></div>
+    <div data-wire="down"></div>
+    <div class="endpoint tinted center"><div class="lead ink">Local device controllers</div>
+      <small>Check permissions, hardware limits and conflicting requests</small>
+    </div>
+    <div data-wire="split"></div>
+    <div class="directJobs">
+      <div class="neutral">Camera<small>Capture<br>AVFoundation</small></div>
+      <div class="neutral">Gimbal<small>Pan and tilt<br>Flow driver</small></div>
+      <div class="neutral">Light<small>Brightness<br>Light driver</small></div>
+    </div>
+    <p class="note"><b>Extension rule</b> · Another gimbal can reuse the pan and tilt controls. A new capability such as lighting needs a shared definition before drivers can implement it.</p>
+  </article>
+  <article id="shutter" hidden>
+    <h2 class="printTitle">03 · From button press to saved photo</h2>
+    <label class="pick">Send the shutter press to <select id="dest" aria-label="Target camera"></select></label>
+    <button class="press" id="simulate"><span class="ring" aria-hidden="true"></span><span>Press the gimbal shutter<small>Simulation · Gimbal on iPhone A</small></span></button>
+    <div data-wire="down"></div>
+    <div class="neutral"><b>Bluetooth → gimbal driver on A</b><small>The driver recognizes one shutter click and gives it an event ID.</small></div>
+    <div data-wire="down"></div>
+    <div class="registry tinted center"><div class="lead ink" id="binding"></div><small id="via"></small></div>
+    <div id="paths"></div>
+    <div class="nodes" id="outputs"></div>
+    <div class="proof" role="status" id="proof"></div>
+    <p class="note"><b>One press, one decision.</b> Only the gimbal’s host applies the button mapping. Each selected camera ignores duplicate requests and reports capture and save results separately.</p>
+  </article>
+</section>
+<section aria-label="Recording and network">
+  <div class="tools">
+    <nav class="nav" aria-label="Chart views">
+      <button aria-pressed="true" data-pane="record">Recording timeline</button>
+      <button aria-pressed="false" data-pane="network">Preview traffic</button>
+    </nav>
+    <label class="check" id="dropLabel"><input type="checkbox" id="drop" checked><span id="dropText">Simulate C offline</span></label>
+  </div>
+  <article id="record">
+    <h2 class="printTitle">04 · Coordinated recording</h2>
+    <div class="key"><span><i class="prep"></i>Prepare</span><span><i class="rec"></i>Local recording</span><span id="lossKey"><i class="loss"></i>Link down</span></div>
+    <div id="timeline" class="timing" role="img"></div>
+    <div class="trace" id="trace"></div>
+    <p class="note" id="timeNote"></p>
+  </article>
+  <article id="network" hidden>
+    <h2 class="printTitle">05 · Estimated preview traffic</h2>
+    <div class="metrics">
+      <label>Preview per phone <select id="rate"><option value="1">1 Mbps</option><option value="2" selected>2 Mbps</option><option value="4">4 Mbps</option><option value="8">8 Mbps</option></select></label>
+      <label>Remote previews <select id="feeds"><option value="all">All</option><option value="one">One selected</option><option value="none">Off</option></select></label>
+    </div>
+    <div class="readout" id="total" aria-live="polite"></div>
+    <div class="barchart" id="bars" role="img"></div>
+    <p class="note" id="rateNote"></p>
+  </article>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const icons = {
+  phone:'<rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 19h4"/>',
+  web:'<rect x="2" y="3" width="20" height="17" rx="3"/><path d="M2 8h20M6 5.5h.3m3 0h.3"/>',
+  director:'<rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4m-5 0h10M8 3v14M8 10h14"/>',
+  file:'<path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/>',
+  wifi:'<path d="M2 8q10-9 20 0M5 12q7-7 14 0M8 16q4-4 8 0"/><circle cx="12" cy="20" r="1"/>',
+  local:'<path d="M3 12h17m-5-5 5 5-5 5M3 6v12"/>',
+  plug:'<path d="M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v4"/>'
+};
+function icon(name) {
+  return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+icons[name]+'</svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
+function wires(type) {
+  const down = x => 'M'+x+' 17V34m-6-6 6 6 6-6';
+  const path = {
+    join:'M174 0V10Q174 17 181 17H519Q526 17 526 10V0'+down(350),
+    down:'M350 0V17'+down(350),
+    two:'M350 0V17M174 17H526'+down(174)+down(526),
+    split:'M350 0V17M113 17H587'+down(113)+down(350)+down(587)
+  }[type];
+  return '<svg class="pipes" aria-hidden="true" viewBox="0 0 700 36" preserveAspectRatio="none"><path d="'+path+'"/></svg>';
+}
+document.querySelectorAll('[data-wire]').forEach(el=>el.innerHTML=wires(el.dataset.wire));
+const phones = [
+  {id:'A',role:'Wide',extra:'Gimbal'},
+  {id:'B',role:'Host',extra:'Key light'},
+  {id:'C',role:'Guest',extra:'Mic'}
+];
+let count = 3;
+let pressNumber = 0;
+function configureShutter(){
+  const dest = $('dest'), previous = dest.value;
+  dest.replaceChildren(...phones.slice(0,count).map(p=>new Option('iPhone '+p.id+' · '+p.role,p.id)));
+  if(count>1) dest.add(new Option('All '+count+' cameras','all'));
+  if([...dest.options].some(o=>o.value===previous)) dest.value=previous;
+  drawShutter(false);
+}
+function drawShutter(fired){
+  const target=$('dest').value, group=target==='all';
+  const active=phones.slice(0,count).filter(p=>group||p.id===target);
+  const recipients=active.map(p=>p.id).join(' + ');
+  const positions=[[],[350],[174,526],[113,350,587]][count];
+  const end=positions[phones.findIndex(p=>p.id===target)];
+  $('binding').textContent='Button mapping on A · Take photo → '+recipients;
+  $('via').textContent=group?'The director sends a separate capture request to each camera.':
+    target==='A'?'Call the local CameraController directly. No Wi-Fi required.':
+    'Look up the paired phone and send it a capture request over Wi-Fi.';
+  $('paths').innerHTML=group?wires(count===2?'two':'split'):
+    '<svg class="pipes" aria-hidden="true" viewBox="0 0 700 36" preserveAspectRatio="none"><path d="M350 0V15H'+end+'V34m-7-7 7 7 7-7"/></svg>';
+  $('outputs').style.setProperty('--n',count);
+  $('outputs').innerHTML=phones.slice(0,count).map(p=>{
+    const hit=active.includes(p);
+    return '<div class="node tinted '+(!hit?'idle':fired?'shot':'')+'"><div class="route">'+
+      (hit?(p.id==='A'?'Local call':'Wi-Fi'):'Unselected')+'</div><b>iPhone '+p.id+' · '+p.role+'</b><small>'+
+      (!hit?'No action':fired?'Saved to Photos':'Camera → Photos')+'</small></div>';
+  }).join('');
+  $('proof').innerHTML=fired?'<b>Simulated press #'+(++pressNumber)+'</b> · '+active.length+' of '+active.length+
+    ' selected cameras reported a saved photo.':'Press the shutter above to simulate a successful capture.';
+}
+$('dest').addEventListener('change',()=>drawShutter(false));
+$('simulate').addEventListener('click',()=>drawShutter(true));
+function showMap(){
+  configureShutter();
+  $('fork').innerHTML=wires(['','down','two','split'][count]);
+  $('nodes').style.setProperty('--n',count);
+  $('nodes').innerHTML=phones.slice(0,count).map((p,i)=>
+    '<div><div class="route">'+icon(i?'wifi':'local')+(i?'Paired Wi-Fi':'Local call')+'</div>'+
+    '<div class="node tinted"><div class="lead ink">'+icon('phone')+'iPhone '+p.id+'</div>'+
+    '<div class="slot">'+p.role+'<small>Camera + '+p.extra.toLowerCase()+'</small></div>'+
+    '<div class="file">'+icon('file')+'Local file '+p.id+'</div></div></div>').join('');
+  $('mapNote').innerHTML=count===1?
+    '<b>One phone, two roles.</b> A directs the rig and controls its own hardware. Local capture works without a network.':
+    '<b>One director, '+count+' device hosts.</b> A doubles as the wide camera. Each phone controls its own hardware, saves the original and can send a smaller preview.';
+}
+function showTime(){
+  const loss = count>1 && $('drop').checked, last = phones[count-1].id;
+  $('dropLabel').hidden=count===1 || $('record').hidden;
+  $('dropText').textContent='Simulate '+last+' offline';
+  $('lossKey').hidden=!loss;
+  const bar=(kind,l,w)=>'<div class="bar '+kind+'" style="left:'+l+'%;width:'+w+'%"></div>';
+  let html='<div class="scale"><span>Example</span><div class="axis">'+[0,2,4,6,8,10].map(t=>'<span style="left:'+t*10+'%">'+t+'s</span>').join('')+'</div></div>';
+  phones.slice(0,count).forEach((p,i)=>{
+    const start=[20,20.6,21.2][i];
+    html+='<div class="lane"><b>'+p.id+' · '+p.role+'</b><div class="track">'+bar('prep',0,19.5)+bar('rec',start,100-start)+'<i class="target"></i></div></div>';
+  });
+  if(count>1) html+='<div class="lane linkrow"><span>'+last+' ↔ A</span><div class="track">'+
+    (loss?bar('online',0,40)+bar('loss',40,40)+bar('online',80,20):bar('online',0,100))+'</div></div>';
+  $('timeline').innerHTML=html;
+  $('timeline').setAttribute('aria-label',count+' phones prepare, target a recording start at two seconds and record locally through ten seconds. '+(loss?last+' loses Wi-Fi from four to eight seconds.':'No connection loss.'));
+  const events=loss?[
+    ['2s · Start','All phones are ready and aim for the same start.'],
+    ['4s · Link lost',last+' keeps recording. A marks its status unknown.'],
+    ['8s · Rejoin','A checks the take ID and actual recording state.']
+  ]:count===1?[
+    ['Prepare','Check storage and camera readiness.'],['Start','Confirm capture on the phone.'],['Save','Verify the file after stopping.']
+  ]:[
+    ['Prepare','Check every phone and estimate clock offsets.'],['Start','Send a shared target time to ready phones.'],['Confirm','Collect actual start times from each phone.']
+  ];
+  $('trace').innerHTML=events.map(([a,b])=>'<div><b>'+a+'</b>'+b+'</div>').join('');
+  $('timeNote').innerHTML=count===1?
+    '<b>Illustrative timing.</b> Add a second phone to simulate a Wi-Fi interruption.':
+    '<b>Illustrative timing.</b> The dashed line marks the target start. Actual starts can differ. Frame-level sync would require measurements and alignment.';
+}
+function showTraffic(){
+  const rate=Number($('rate').value), mode=$('feeds').value;
+  const active=n=>mode==='none'?0:mode==='one'?Math.min(1,n-1):n-1;
+  const values=[1,2,3,4,5,6].map(n=>active(n)*rate);
+  $('total').innerHTML='<b>'+values[count-1]+' Mbps</b> into A with '+count+' phone'+(count===1?'':'s')+' in the rig';
+  $('bars').innerHTML=values.map((v,i)=>{
+    const label=(i+1)+' phone'+(i?'s':'');
+    const cls=i+1===count?'selected':'muted';
+    return '<span class="'+cls+'">'+label+'</span><div class="rail"><i class="'+cls+'" style="width:'+v/(rate*5)*100+'%"></i></div><b>'+v+' Mbps</b>';
+  }).join('');
+  $('bars').setAttribute('aria-label','Estimated traffic for one through six phones in Mbps: '+values.join(', '));
+  $('rateNote').innerHTML='<b>Planning estimate.</b> '+$('feeds').selectedOptions[0].textContent+' · '+active(count)+' remote feed'+(active(count)===1?'':'s')+' × '+rate+' Mbps per feed. A’s own preview stays local. Excludes network overhead, extra viewers and file transfers.';
+}
+document.querySelectorAll('[data-pane]').forEach(button=>button.addEventListener('click',()=>{
+  button.parentElement.querySelectorAll('button').forEach(other=>{
+    other.setAttribute('aria-pressed',String(other===button));
+    $(other.dataset.pane).hidden=other!==button;
+  });
+  showTime();
+}));
+document.querySelectorAll('[data-count]').forEach(button=>button.addEventListener('click',()=>{
+  count=Number(button.dataset.count);
+  document.querySelectorAll('[data-count]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+  showMap(); showTime(); showTraffic();
+}));
+$('drop').addEventListener('change',showTime);
+$('feeds').addEventListener('change',showTraffic);
+$('rate').addEventListener('change',showTraffic);
+showMap(); showTime(); showTraffic();
+if(location.hash==='#shutter') document.querySelector('[data-pane="shutter"]').click();
+
+</script>
+</body>
+</html>

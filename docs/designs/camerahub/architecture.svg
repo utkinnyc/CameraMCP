@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="800" viewBox="0 0 960 800" role="img" aria-labelledby="t1 d1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t1">CameraMCP · how it is built (after step 5)</title>
+<desc id="d1">The CameraMCP camera screen calls the camera engine directly. The phone's gimbal panel, the Watch and the gimbal's buttons go through the Device Manager. Lab pages, Studio and AI agents reach the app's transports, which decide who the caller is, then CameraHub checks access on every action and calls the Device Manager. The Device Manager owns the directory, the motion lease and the rules, and calls the camera, the phone's sensors and each connector.</desc>
+<defs>
+<marker id="aGreen" refX="7" refY="4" markerWidth="9" markerHeight="8" orient="auto"><path d="M1 1 7 4 1 7" stroke="#006b61" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/></marker>
+<marker id="aBlue" refX="7" refY="4" markerWidth="9" markerHeight="8" orient="auto"><path d="M1 1 7 4 1 7" stroke="#165da4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/></marker>
+<marker id="aViolet" refX="7" refY="4" markerWidth="9" markerHeight="8" orient="auto"><path d="M1 1 7 4 1 7" stroke="#6843a9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/></marker>
+<marker id="aGrey" refX="7" refY="4" markerWidth="9" markerHeight="8" orient="auto"><path d="M1 1 7 4 1 7" stroke="#60798b" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/></marker>
+</defs>
+<rect width="960" height="800" fill="#ffffff" rx="16"/>
+
+<!-- Row 1: who gives orders -->
+<text x="16" y="14" dy="8" font-size="12" font-weight="650" fill="#60798b" letter-spacing="1.4">CONTROLLERS</text>
+<rect x="16" y="32" width="214" height="104" rx="16" fill="#f4f7fa" stroke="#ccd9e0" stroke-width="1.6"/>
+<text x="123" y="70" font-size="19" font-weight="670" fill="#132d41" text-anchor="middle">Camera screen</text>
+<text x="123" y="96" font-size="15" fill="#435c70" text-anchor="middle">in CameraMCP: shutter,</text>
+<text x="123" y="117" font-size="15" fill="#435c70" text-anchor="middle">zoom, Pro controls</text>
+
+<rect x="246" y="32" width="214" height="104" rx="16" fill="#f4f7fa" stroke="#ccd9e0" stroke-width="1.6"/>
+<text x="353" y="70" font-size="19" font-weight="670" fill="#132d41" text-anchor="middle">Gimbal panel · Watch</text>
+<text x="353" y="96" font-size="15" fill="#435c70" text-anchor="middle">stick, recenter, flip,</text>
+<text x="353" y="117" font-size="15" fill="#435c70" text-anchor="middle">Watch camera buttons</text>
+
+<rect x="476" y="32" width="200" height="104" rx="16" fill="#f4f7fa" stroke="#ccd9e0" stroke-width="1.6"/>
+<text x="576" y="70" font-size="19" font-weight="670" fill="#132d41" text-anchor="middle">Gimbal buttons</text>
+<text x="576" y="96" font-size="15" fill="#435c70" text-anchor="middle">decoded by the</text>
+<text x="576" y="117" font-size="15" fill="#435c70" text-anchor="middle">Gimbal connector</text>
+
+<rect x="692" y="32" width="252" height="104" rx="16" fill="#f4f7fa" stroke="#ccd9e0" stroke-width="1.6"/>
+<text x="818" y="70" font-size="19" font-weight="670" fill="#132d41" text-anchor="middle">Lab · Studio · AI agents</text>
+<text x="818" y="96" font-size="15" fill="#435c70" text-anchor="middle">WebSocket, WebRTC, MCP</text>
+<text x="818" y="117" font-size="15" fill="#435c70" text-anchor="middle">over Wi-Fi or the relay</text>
+
+<!-- Remote: transports in the app -->
+<path d="M818 136V176" stroke="#6843a9" stroke-width="2.3" fill="none" stroke-linecap="round" marker-end="url(#aViolet)"/>
+<rect x="640" y="182" width="304" height="122" rx="16" fill="#f6f2fd" stroke="#c9b6ec" stroke-width="1.6"/>
+<text x="792" y="212" font-size="17" font-weight="670" fill="#132d41" text-anchor="middle">App transports: who is it?</text>
+<text x="792" y="236" font-size="13.5" fill="#435c70" text-anchor="middle">HubServer · BrowserLink · RelayLink · HubOAuth</text>
+<text x="660" y="262" font-size="14" fill="#132d41">Key (Wi-Fi only)</text><text x="924" y="262" font-size="14" font-weight="650" fill="#6843a9" text-anchor="end">admin</text>
+<text x="660" y="282" font-size="14" fill="#132d41">OAuth (Claude, relay)</text><text x="924" y="282" font-size="14" font-weight="650" fill="#6843a9" text-anchor="end">control</text>
+<text x="660" y="299" font-size="14" fill="#132d41">QR-paired browser</text><text x="924" y="299" font-size="14" font-weight="650" fill="#6843a9" text-anchor="end">control</text>
+
+<path d="M792 304V340" stroke="#6843a9" stroke-width="2.3" fill="none" stroke-linecap="round" marker-end="url(#aViolet)"/>
+<text x="804" y="328" font-size="14" font-weight="600" fill="#6843a9">grant</text>
+
+<!-- CameraHub -->
+<rect x="640" y="346" width="304" height="200" rx="16" fill="#f6f2fd" stroke="#6843a9" stroke-width="1.8"/>
+<text x="660" y="366" dy="8" font-size="11.5" font-weight="650" fill="#6843a9" letter-spacing="1.2">PACKAGE · REMOTE ONLY</text>
+<text x="660" y="400" font-size="20" font-weight="700" fill="#132d41">CameraHub</text>
+<text x="660" y="428" font-size="14.5" fill="#132d41">1  Check access on every action</text>
+<text x="660" y="452" font-size="14.5" fill="#132d41">2  Translate old Lab messages</text>
+<text x="678" y="470" font-size="13" fill="#435c70">(cmd, joy, stop, remote)</text>
+<text x="660" y="494" font-size="14.5" fill="#132d41">3  MCP: 18 tools, events,</text>
+<text x="678" y="514" font-size="14.5" fill="#132d41">rules, jobs</text>
+<text x="660" y="536" font-size="13" fill="#435c70">Names no vendor (boundary check)</text>
+
+<!-- Local arrows into the Device Manager -->
+<path d="M353 136V340" stroke="#165da4" stroke-width="2.3" fill="none" stroke-linecap="round" marker-end="url(#aBlue)"/>
+<text x="365" y="228" font-size="14.5" font-weight="600" fill="#165da4">call · joystick</text>
+<text x="365" y="247" font-size="14.5" font-weight="600" fill="#165da4">· stop</text>
+<path d="M540 136V340" stroke="#165da4" stroke-width="2.3" fill="none" stroke-linecap="round" marker-end="url(#aBlue)"/>
+<text x="552" y="228" font-size="14.5" font-weight="600" fill="#165da4">button</text>
+<text x="552" y="247" font-size="14.5" font-weight="600" fill="#165da4">event</text>
+
+<!-- CameraHub to Device Manager -->
+<path d="M640 410H586" stroke="#6843a9" stroke-width="2.3" fill="none" stroke-linecap="round" marker-end="url(#aViolet)"/>
+<text x="613" y="398" font-size="12.5" font-weight="600" fill="#6843a9" text-anchor="middle">call</text>
+<path d="M580 488H634" stroke="#6843a9" stroke-width="1.8" stroke-dasharray="5 5" fill="none" stroke-linecap="round" marker-end="url(#aViolet)"/>
+<text x="610" y="508" font-size="12.5" font-weight="600" fill="#6843a9" text-anchor="middle">events</text>
+<text x="610" y="524" font-size="12.5" font-weight="600" fill="#6843a9" text-anchor="middle">· state</text>
+
+<!-- Device Manager -->
+<rect x="246" y="346" width="334" height="200" rx="16" fill="#e8f6f2" stroke="#006b61" stroke-width="1.8"/>
+<text x="266" y="366" dy="8" font-size="11.5" font-weight="650" fill="#006b61" letter-spacing="1.2">APP · ALWAYS ON · NO VENDOR NAMES</text>
+<text x="266" y="400" font-size="20" font-weight="700" fill="#132d41">Device Manager</text>
+<text x="266" y="428" font-size="14.5" font-weight="650" fill="#132d41">Directory</text><text x="358" y="428" font-size="14.5" fill="#435c70">camera, add-ons that are on</text>
+<text x="266" y="454" font-size="14.5" font-weight="650" fill="#132d41">Motion lease</text><text x="358" y="454" font-size="14.5" fill="#435c70">one owner of the gimbal:</text>
+<text x="358" y="473" font-size="13.5" fill="#435c70">your stick &gt; your tap &gt; agent &gt; rule</text>
+<text x="266" y="499" font-size="14.5" font-weight="650" fill="#132d41">Rules</text><text x="358" y="499" font-size="14.5" fill="#435c70">button or event → any control</text>
+<text x="266" y="525" font-size="14.5" font-weight="650" fill="#132d41">Camera buttons</text><text x="392" y="525" font-size="14.5" fill="#435c70">shutter, zoom, lens</text>
+
+<!-- Camera screen: the one direct path -->
+<path d="M123 136V636" stroke="#006b61" stroke-width="2.6" fill="none" stroke-linecap="round" marker-end="url(#aGreen)"/>
+<text x="135" y="300" font-size="16" font-weight="700" fill="#006b61">direct</text>
+<text x="135" y="321" font-size="13.5" fill="#435c70">the one path</text>
+<text x="135" y="339" font-size="13.5" fill="#435c70">that skips the</text>
+<text x="135" y="357" font-size="13.5" fill="#435c70">Device Manager</text>
+
+<!-- Device Manager down to the devices -->
+<path d="M290 546V590H190V636" stroke="#60798b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aGrey)"/>
+<text x="196" y="610" font-size="12.5" fill="#435c70">via CameraDevice</text>
+<path d="M340 546V636" stroke="#60798b" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#aGrey)"/>
+<path d="M512 546V636" stroke="#60798b" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#aGrey)"/>
+<path d="M560 546V590H726V636" stroke="#60798b" stroke-width="2" stroke-dasharray="5 5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aGrey)"/>
+
+<!-- Devices -->
+<text x="16" y="620" dy="-2" font-size="12" font-weight="650" fill="#60798b" letter-spacing="1.4">DEVICES</text>
+<rect x="16" y="642" width="214" height="92" rx="16" fill="#e8f6f2" stroke="#76baa9" stroke-width="1.5"/>
+<text x="123" y="676" font-size="18" font-weight="670" fill="#132d41" text-anchor="middle">Camera engine</text>
+<text x="123" y="700" font-size="14" fill="#435c70" text-anchor="middle">CameraController</text>
+<text x="123" y="719" font-size="14" fill="#435c70" text-anchor="middle">AVFoundation</text>
+
+<rect x="246" y="642" width="188" height="92" rx="16" fill="#e8f6f2" stroke="#76baa9" stroke-width="1.5"/>
+<text x="340" y="676" font-size="18" font-weight="670" fill="#132d41" text-anchor="middle">Phone sensors</text>
+<text x="340" y="700" font-size="14" fill="#435c70" text-anchor="middle">motion, LiDAR height</text>
+<text x="340" y="719" font-size="14" fill="#435c70" text-anchor="middle">Core Motion · ARKit</text>
+
+<rect x="450" y="642" width="200" height="92" rx="16" fill="#fcefd9" stroke="#e0b36a" stroke-width="1.5"/>
+<text x="550" y="676" font-size="18" font-weight="670" fill="#132d41" text-anchor="middle">Gimbal</text>
+<text x="550" y="700" font-size="14" fill="#435c70" text-anchor="middle">connector package</text>
+<text x="550" y="719" font-size="14" fill="#435c70" text-anchor="middle">Bluetooth</text>
+
+<rect x="666" y="642" width="200" height="92" rx="16" fill="#ffffff" stroke="#e0b36a" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="766" y="676" font-size="18" font-weight="670" fill="#132d41" text-anchor="middle">Next connector</text>
+<text x="766" y="700" font-size="14" fill="#435c70" text-anchor="middle">a light, a mic…</text>
+<text x="766" y="719" font-size="14" fill="#435c70" text-anchor="middle">one package each</text>
+
+<!-- Legend -->
+<g font-size="13.5" fill="#435c70">
+<path d="M16 768h28" stroke="#006b61" stroke-width="2.6"/><text x="52" y="773">direct to the engine</text>
+<path d="M200 768h28" stroke="#165da4" stroke-width="2.3"/><text x="236" y="773">local, through the Device Manager</text>
+<path d="M470 768h28" stroke="#6843a9" stroke-width="2.3"/><text x="506" y="773">remote, through CameraHub</text>
+<path d="M712 768h28" stroke="#60798b" stroke-width="2" stroke-dasharray="5 5"/><text x="748" y="773">not built yet / feedback</text>
+</g>
+</svg>

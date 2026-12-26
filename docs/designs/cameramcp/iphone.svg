@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="694" viewBox="0 0 960 694" role="img" aria-labelledby="t1 d1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t1">CameraMCP · One iPhone, three responsibilities</title>
+<desc id="d1">Native camera actions call Camera Engine directly. Gimbal events enter Device Manager through a vendor adapter. Authorized external commands arrive through CameraHub. Device Manager resolves the target and calls the same owning controller. A rig and a light are future examples.</desc>
+<defs>
+<marker id="v160798b" refX="7" refY="4" markerWidth="9" markerHeight="8" orient="auto"><path d="M1 1 7 4 1 7" stroke="#60798b" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/></marker>
+<marker id="v1132d41" refX="7" refY="4" markerWidth="9" markerHeight="8" orient="auto"><path d="M1 1 7 4 1 7" stroke="#132d41" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/></marker>
+<marker id="v1006b61" refX="7" refY="4" markerWidth="9" markerHeight="8" orient="auto"><path d="M1 1 7 4 1 7" stroke="#006b61" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/></marker>
+<marker id="v16843a9" refX="7" refY="4" markerWidth="9" markerHeight="8" orient="auto"><path d="M1 1 7 4 1 7" stroke="#6843a9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/></marker>
+<marker id="v1165da4" refX="7" refY="4" markerWidth="9" markerHeight="8" orient="auto"><path d="M1 1 7 4 1 7" stroke="#165da4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/></marker>
+<marker id="v1975214" refX="7" refY="4" markerWidth="9" markerHeight="8" orient="auto"><path d="M1 1 7 4 1 7" stroke="#975214" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/></marker>
+</defs>
+<rect class="paper" width="960" height="694" fill="#ffffff" rx="16"/>
+<g data-flow="direct">
+<rect x="16" y="16" width="260" height="118" rx="18" fill="#f4f7fa" stroke="#ccd9e0" stroke-width="1.6" />
+<path d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z M10 19h4" transform="translate(131.36 32.36) scale(1.22)" stroke="#132d41" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="146" y="88" font-size="22" font-weight="670" fill="#132d41" text-anchor="middle" >iPhone  ·  Watch</text>
+<text x="146" y="116" font-size="18.5" font-weight="450" fill="#435c70" text-anchor="middle" >Native camera actions</text>
+<path d="M96 134V420" stroke="#006b61" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#v1006b61)"/>
+<text x="116" y="226" font-size="20" font-weight="650" fill="#006b61" text-anchor="start" >Direct call</text>
+<text x="116" y="253" font-size="18" font-weight="450" fill="#435c70" text-anchor="start" >Hub optional</text>
+</g>
+<g data-flow="input">
+<rect x="302" y="16" width="300" height="118" rx="18" fill="#f4f7fa" stroke="#ccd9e0" stroke-width="1.6" />
+<path d="M3 2h15v9H3zM18 6h4v8H14M12 11v3M10 15h4v8h-4z M5 5h1" transform="translate(437.36 32.36) scale(1.22)" stroke="#132d41" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="452" y="88" font-size="22" font-weight="670" fill="#132d41" text-anchor="middle" >Gimbal buttons</text>
+<text x="452" y="116" font-size="18.5" font-weight="450" fill="#435c70" text-anchor="middle" >Vendor input adapter</text>
+<path d="M452 134V177" stroke="#165da4" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#v1165da4)"/>
+<text x="470" y="161" font-size="18" font-weight="550" fill="#165da4" text-anchor="start" >Event</text>
+</g>
+<g data-flow="external">
+<rect x="674" y="16" width="270" height="118" rx="18" fill="#f4f7fa" stroke="#ccd9e0" stroke-width="1.6" />
+<path d="M2 4h20v15H2zM2 9h20M5 6.5h.5M8 6.5h.5M9 22h6M12 19v3" transform="translate(794.36 32.36) scale(1.22)" stroke="#132d41" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="809" y="88" font-size="21" font-weight="670" fill="#132d41" text-anchor="middle" >MCP  ·  Browser</text>
+<text x="809" y="116" font-size="18.5" font-weight="450" fill="#435c70" text-anchor="middle" >Rig client in the future</text>
+<path d="M809 134V177" stroke="#6843a9" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#v16843a9)"/>
+<text x="829" y="161" font-size="18" font-weight="550" fill="#6843a9" text-anchor="start" >Request</text>
+<rect x="674" y="181" width="270" height="152" rx="18" fill="#f2edff" stroke="#b197dc" stroke-width="1.6" />
+<text x="809" y="209" font-size="15.5" font-weight="690" fill="#6843a9" text-anchor="middle" letter-spacing="1.35">OPTIONAL</text>
+<text x="809" y="244" font-size="25" font-weight="680" fill="#6843a9" text-anchor="middle" >CameraHub</text>
+<text x="809" y="277" font-size="19" font-weight="450" fill="#435c70" text-anchor="middle" >Authorize each action</text>
+<text x="809" y="304" font-size="19" font-weight="450" fill="#435c70" text-anchor="middle" >Translate requests</text>
+<path d="M674 258H607" stroke="#6843a9" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#v16843a9)"/>
+<text x="638" y="240" font-size="16.5" font-weight="560" fill="#6843a9" text-anchor="middle" >Action</text>
+</g>
+<g data-flow="manager">
+<rect x="302" y="181" width="300" height="152" rx="18" fill="#e9f3ff" stroke="#82b3e2" stroke-width="1.6" />
+<text x="452" y="209" font-size="15.5" font-weight="690" fill="#165da4" text-anchor="middle" letter-spacing="1.35">LOCAL</text>
+<text x="452" y="244" font-size="25" font-weight="680" fill="#165da4" text-anchor="middle" >Device Manager</text>
+<text x="452" y="277" font-size="19" font-weight="450" fill="#435c70" text-anchor="middle" >Map inputs · list devices</text>
+<text x="452" y="304" font-size="19" font-weight="450" fill="#435c70" text-anchor="middle" >Resolve target and action</text>
+<path d="M452 333V379" stroke="#165da4" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="452" cy="379" r="4" fill="#165da4"/>
+</g>
+<g data-flow="camera">
+<path d="M452 379H194V420" stroke="#165da4" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#v1165da4)"/>
+<rect x="16" y="424" width="240" height="153" rx="18" fill="#e4f6ef" stroke="#72b7a8" stroke-width="1.6" />
+<path d="M2 7h5l2-3h6l2 3h5v14H2zM16 13.5a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M18 10h1" transform="translate(121.36 445.86) scale(1.22)" stroke="#006b61" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="136" y="501.5" font-size="23" font-weight="670" fill="#006b61" text-anchor="middle" >Camera Engine</text>
+<text x="136" y="529.5" font-size="18.5" font-weight="450" fill="#435c70" text-anchor="middle" >Exposure · capture</text>
+<text x="136" y="553.5" font-size="18.5" font-weight="450" fill="#435c70" text-anchor="middle" >AVFoundation</text>
+</g>
+<g data-flow="gimbal">
+<path d="M452 379H382V420" stroke="#165da4" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#v1165da4)"/>
+<rect x="274" y="424" width="216" height="153" rx="18" fill="#ffffff" stroke="#ccd9e0" stroke-width="1.6" />
+<path d="M3 2h15v9H3zM18 6h4v8H14M12 11v3M10 15h4v8h-4z M5 5h1" transform="translate(367.36 445.86) scale(1.22)" stroke="#132d41" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="382" y="501.5" font-size="20.5" font-weight="670" fill="#132d41" text-anchor="middle" >Gimbal controller</text>
+<text x="382" y="529.5" font-size="18.5" font-weight="450" fill="#435c70" text-anchor="middle" >Move · stop</text>
+<text x="382" y="553.5" font-size="18.5" font-weight="450" fill="#435c70" text-anchor="middle" >Vendor driver</text>
+</g>
+<g data-flow="sensor">
+<path d="M452 379H612.5V420" stroke="#165da4" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#v1165da4)"/>
+<rect x="508" y="424" width="209" height="153" rx="18" fill="#ffffff" stroke="#ccd9e0" stroke-width="1.6" />
+<path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M16 7l-2 7-6 3 2-7zM10 10l4 4" transform="translate(597.86 445.86) scale(1.22)" stroke="#132d41" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="612.5" y="501.5" font-size="20.5" font-weight="670" fill="#132d41" text-anchor="middle" >Sensor controller</text>
+<text x="612.5" y="529.5" font-size="18.5" font-weight="450" fill="#435c70" text-anchor="middle" >Tilt · depth</text>
+<text x="612.5" y="553.5" font-size="18.5" font-weight="450" fill="#435c70" text-anchor="middle" >Core Motion · ARKit</text>
+</g>
+<g data-flow="light">
+<path d="M452 379H612.5" stroke="#165da4" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M612.5 379H839.5V420" stroke="#975214" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#v1975214)" stroke-dasharray="6 6"/>
+<rect x="735" y="424" width="209" height="153" rx="18" fill="#fff6e9" stroke="#d19a5b" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M2 4h20v13H2z M12 17v5M8 22h8M6 8h12m-12 5h12" transform="translate(824.86 445.86) scale(1.22)" stroke="#975214" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="839.5" y="501.5" font-size="20.5" font-weight="670" fill="#975214" text-anchor="middle" >Light controller</text>
+<text x="839.5" y="529.5" font-size="18.5" font-weight="450" fill="#435c70" text-anchor="middle" >On · brightness</text>
+<text x="839.5" y="553.5" font-size="18.5" font-weight="450" fill="#435c70" text-anchor="middle" >Future driver</text>
+</g>
+<path stroke="#ccd9e0" stroke-width="1.5" d="M16 600H944"/>
+<text x="19" y="633" font-size="15.5" font-weight="690" fill="#165da4" text-anchor="start" letter-spacing="1.35">RESULTS</text>
+<text x="162" y="633" font-size="19" font-weight="480" fill="#132d41" text-anchor="start" >Controller  →  caller. State changes also reach authorized observers.</text>
+<text x="19" y="671" font-size="15.5" font-weight="690" fill="#006b61" text-anchor="start" letter-spacing="1.35">PREVIEW</text>
+<text x="162" y="671" font-size="19" font-weight="480" fill="#132d41" text-anchor="start" >Camera Engine  →  local preview or shared frames through FrameTap.</text>
+</svg>
